@@ -582,7 +582,7 @@
     if (init) requestAnimationFrame(function () { movePill(init); });
   });
 
-  // Cinema Video Modal
+  // Cinema Video & Screenshot Lightbox Modal
   var modal = document.getElementById('videoModal');
   var modalStage = document.getElementById('videoModalStage');
   var modalClose = document.getElementById('videoModalClose');
@@ -590,6 +590,11 @@
     if (!modal || !modalStage) return;
     modal.hidden = true;
     modalStage.innerHTML = '';
+    var modalBox = modal.querySelector('.vid-modal-box');
+    if (modalBox) {
+      modalBox.classList.remove('is-short-modal');
+      modalBox.classList.remove('is-img-modal');
+    }
   }
   if (modal && modalStage) {
     document.querySelectorAll('.vid-card').forEach(function (card) {
@@ -598,7 +603,10 @@
         var mp4 = card.getAttribute('data-mp4');
         var title = (card.querySelector('.vid-title') || {}).textContent || 'Sample Edit';
         var modalBox = modal.querySelector('.vid-modal-box');
-        if (modalBox) modalBox.classList.toggle('is-short-modal', card.getAttribute('data-short') === '1');
+        if (modalBox) {
+          modalBox.classList.remove('is-img-modal');
+          modalBox.classList.toggle('is-short-modal', card.getAttribute('data-short') === '1');
+        }
         modal.hidden = false;
         if (yt) {
           modalStage.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + encodeURIComponent(yt) + '?autoplay=1" title="Video player" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe>';
@@ -607,6 +615,19 @@
         } else {
           modalStage.innerHTML = '<div style="max-width:440px"><div class="studio-pill" style="margin-bottom:14px"><span class="studio-pill-dot"></span><span>Video Slot Ready</span></div><h3 style="font-size:24px">' + title + '</h3><p style="color:#9eabbc;margin:10px 0 22px;font-size:15px">Schedule a custom 48-hour Free Sample Edit with Dilruba Akter.</p><a class="btn btn-cyan" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Booking Dilruba</a></div>';
         }
+      });
+    });
+    document.querySelectorAll('[data-zoom-img]').forEach(function (fig) {
+      fig.addEventListener('click', function () {
+        var src = fig.getAttribute('data-zoom-img');
+        var cap = fig.getAttribute('data-zoom-cap') || 'YouTube Studio Analytics';
+        var modalBox = modal.querySelector('.vid-modal-box');
+        if (modalBox) {
+          modalBox.classList.remove('is-short-modal');
+          modalBox.classList.add('is-img-modal');
+        }
+        modal.hidden = false;
+        modalStage.innerHTML = '<div class="zoom-lightbox-wrap"><div class="zoom-lightbox-cap">' + cap + '</div><img src="' + src + '" alt="' + cap + '" class="zoom-lightbox-img" /></div>';
       });
     });
     if (modalClose) modalClose.addEventListener('click', closeModal);
