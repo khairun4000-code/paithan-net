@@ -3,6 +3,17 @@
 
   // 5 Complete Themes (Mode 0 = Rich Non-Black Muse Ocean Mesh; Mode 1 = Recovered Lag-Free Hydrogen Studio; Mode 2 = Classic Silk Ribbon!)
   var THEMES = {
+    'paithan-home': {
+      mode: 4, // Exact https://paithan.net/ Homepage Theme (#050816 Midnight Navy-Indigo + Mint #7AFFB6 + Cyan #4CC9FF + Soft Violet #8F7CFF)
+      baseTop: [0.020, 0.032, 0.086],   // #050816
+      baseBot: [0.027, 0.059, 0.122],   // #070F1F
+      c1: [0.431, 0.906, 1.000],        // #6EE7FF Cyan Glow
+      d1: [0.035, 0.098, 0.188],        // #091930 Deep Slate-Navy
+      s1: [0.561, 0.486, 1.000],        // #8F7CFF Soft Violet Glow
+      c2: [0.478, 1.000, 0.714],        // #7AFFB6 Signature Mint Glow
+      d2: [0.028, 0.115, 0.105],
+      logo: 'assets/logo-cyan.png'
+    },
     'muse-navy': {
       mode: 0, // Executive Architectural Deep Midnight-Navy Stage (#060E1B -> #09162B + Subtle Studio Horizon Light)
       baseTop: [0.031, 0.076, 0.145],
@@ -123,6 +134,7 @@
   dock.id = 'themeDock';
   dock.innerHTML = [
     '<span class="theme-dock-lbl">Theme:</span>',
+    '<button type="button" class="theme-chip" data-set-theme="paithan-home"><span class="t-swatch" style="background:linear-gradient(135deg,#7affb6,#4cc9ff)"></span>paithan.net Home</button>',
     '<button type="button" class="theme-chip" data-set-theme="original-cyan"><span class="t-swatch" style="background:linear-gradient(135deg,#ffffff,#4cc9ff)"></span>Original Cyan</button>',
     '<button type="button" class="theme-chip" data-set-theme="muse-silk"><span class="t-swatch" style="background:linear-gradient(135deg,#77ffb8,#49c8fe)"></span>Cyan &amp; Mint (Muse)</button>',
     '<button type="button" class="theme-chip" data-set-theme="muse-navy"><span class="t-swatch" style="background:linear-gradient(135deg,#0d2b45,#49c8fe)"></span>Muse Deep Navy</button>',
@@ -145,7 +157,7 @@
   reopenBtn.type = 'button';
   reopenBtn.className = 'theme-reopen-btn';
   reopenBtn.hidden = true;
-  reopenBtn.innerHTML = '<span class="pf-qj-dot"></span><span>Themes (8)</span>';
+  reopenBtn.innerHTML = '<span class="pf-qj-dot"></span><span>Themes (9)</span>';
   document.body.appendChild(reopenBtn);
   dock.querySelector('.theme-dock-hide').addEventListener('click', function () {
     dock.hidden = true;
@@ -276,7 +288,7 @@
         '    rib = rib / (1.0 + rib * 1.60);',
         '    col += rib;',
         '',
-        '  } else {',
+        '  } else if (u_mode < 3.5) {',
         '    // ---- MODE 3: EXACT ORIGINAL 3-RIBBON CAUSTIC SILK-GLASS (MATCHES SCREENSHOT 1:1!) ----',
         '    vec2 pm = p - (u_mouse - 0.5) * vec2(0.09, 0.06);',
         '    float ts = t * 0.32;',
@@ -292,6 +304,20 @@
         '    col = pow(max(col + rib, 0.0), vec3(0.97));',
         '    float vig = smoothstep(1.48, 0.32, length(vec2((uv.x - 0.5) * 1.15, uv.y - 0.48)));',
         '    col *= mix(0.72, 1.0, vig);',
+        '  } else {',
+        '    // ---- MODE 4: EXACT https://paithan.net/ HOMEPAGE AMBIENT GLOW STAGE (#050816 + CYAN + MINT + VIOLET) ----',
+        '    vec2 pCyan = vec2(0.16 + sin(t * 0.14) * 0.04, 0.16 + cos(t * 0.12) * 0.04 - sc * 0.08);',
+        '    vec2 pViol = vec2(0.82 + cos(t * 0.11) * 0.04, 0.26 + sin(t * 0.13) * 0.04 - sc * 0.06);',
+        '    vec2 pMint = vec2(0.84 + sin(t * 0.12 + 1.4) * 0.05, 0.84 + cos(t * 0.10) * 0.04);',
+        '    vec2 pMid  = vec2(0.52, 0.48 - sc * 0.05);',
+        '    float gCy = exp(-length(vec2((uv.x - pCyan.x) * aspect * 0.85, uv.y - pCyan.y)) * 2.35);',
+        '    float gVi = exp(-length(vec2((uv.x - pViol.x) * aspect * 0.85, uv.y - pViol.y)) * 2.45);',
+        '    float gMi = exp(-length(vec2((uv.x - pMint.x) * aspect * 0.85, uv.y - pMint.y)) * 2.35);',
+        '    float gMd = exp(-length(vec2((uv.x - pMid.x) * aspect * 0.70, uv.y - pMid.y)) * 1.95);',
+        '    col = mix(vec3(0.019, 0.031, 0.082), vec3(0.039, 0.082, 0.165), gMd * 0.75);',
+        '    col += u_c1 * (gCy * 0.115) + u_s1 * (gVi * 0.095) + u_c2 * (gMi * 0.095);',
+        '    float mGlow = exp(-length(vec2((uv.x - u_mouse.x) * aspect, uv.y - u_mouse.y)) * 3.1);',
+        '    col += mix(u_c2, u_c1, 0.5) * mGlow * 0.038;',
         '  }',
         '',
         '  // Anti-banding dither (keeps deep ocean navy silky-smooth on all monitors)',
