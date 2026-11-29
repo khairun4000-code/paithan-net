@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#040507" />
-    <meta name="description" content="8 verified Before &amp; After YouTube Studio case studies and real client editing portfolios by pAiThAN.Net." />
+    <meta name="description" content="Verified YouTube Growth Case Studies and Client Video Editing Portfolio by pAiThAN.Net." />
     <link rel="icon" type="image/png" href="logo.png" />
-    <title>Case Studies &amp; Client Results — pAiThAN.Net</title>
+    <title>Results &amp; Portfolio — pAiThAN.Net</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -40,24 +40,26 @@
     <main id="top">
       <section class="section page-stage">
         <div class="wrap">
-          <a class="back-pill" href="index.html#work">← Back to Client Portfolio</a>
+          <a class="back-pill" href="index.html#work">← Back to Home</a>
 
           <div class="hf-pricing-top">
             <div class="sec-head" style="max-width: 680px;">
-              <div class="studio-pill work-kicker"><span class="studio-pill-dot"></span><span>8 Verified Case Studies · 16 YouTube Studio Screenshots</span></div>
-              <h1><span class="inline-brand"><span class="ib-p">pAiThAN</span><span class="ib-n">.Net</span></span> Case Studies</h1>
-              <p>Titles, descriptions, tags and thumbnails rebuilt around what each channel's audience actually searches for — no ads, no bought views, and no change to the client's content itself. Every figure below is taken directly from each client's own YouTube Studio analytics.</p>
+              <div class="studio-pill work-kicker"><span class="studio-pill-dot"></span><span id="resHeroKicker">8 Verified Case Studies · 16 YouTube Studio Screenshots</span></div>
+              <h1 id="resHeroTitle"><span class="inline-brand"><span class="ib-p">pAiThAN</span><span class="ib-n">.Net</span></span> Growth Case Studies</h1>
+              <p id="resHeroDesc">Titles, descriptions, tags and thumbnails rebuilt around what each channel's audience actually searches for — no ads, no bought views, and no change to the client's content itself.</p>
             </div>
 
-            <div class="hf-segmented" data-segmented="results" role="tablist" aria-label="Client results filter">
+            <!-- PURE 2-SERVICE PORTFOLIO SWITCHER (SHAREABLE VIA ?service=youtube-growth & ?service=video-editing) -->
+            <div class="hf-segmented" data-segmented="results" role="tablist" aria-label="Service portfolio selector">
               <span class="hf-seg-pill" aria-hidden="true"></span>
-              <button class="hf-tab" type="button" role="tab" aria-selected="true" data-target="all">All Results</button>
-              <button class="hf-tab" type="button" role="tab" aria-selected="false" data-target="casestudy">Before &amp; After (8)</button>
-              <button class="hf-tab" type="button" role="tab" aria-selected="false" data-target="editing">Video Editing</button>
+              <button class="hf-tab" type="button" role="tab" aria-selected="true" data-target="youtube-growth">YouTube Growth</button>
+              <button class="hf-tab" type="button" role="tab" aria-selected="false" data-target="video-editing">Video Editing</button>
             </div>
           </div>
 
-          <!-- AT A GLANCE SUMMARY TABLE -->
+          <!-- ==================== PANE 1: YOUTUBE GROWTH CASE STUDIES ==================== -->
+          <div class="res-pane" id="resGrowthPane">
+<!-- AT A GLANCE SUMMARY TABLE -->
           <div class="cs-glance-card bezel-shell sheen-card" data-result-service="casestudy growth">
             <div class="cs-glance-inner">
               <div class="cs-glance-head">
@@ -382,7 +384,7 @@
                   </figure>
                 </div>
 
-                <div class="res-spot-foot"><p><strong>One-System Execution:</strong> Paired search-led YouTube SEO packaging with high-retention episode &amp; Shorts editing.</p><button type="button" class="res-play-btn vid-card" data-youtube="IFKS9xb2olQ" data-short="0"><span class="vid-title" hidden>Betsy Bush — Your Creative Midlife — Client Edit</span>▶ Watch Edited Episode</button></div>
+                <div class="res-spot-foot"><p><strong>One-System Execution:</strong> Paired search-led YouTube SEO packaging with high-retention episode &amp; Shorts editing.</p><button type="button" class="res-play-btn vid-card" data-mp4="assets/videos/vid_IFKS9xb2olQ.mp4" data-short="0"><span class="vid-title" hidden>Betsy Bush — Your Creative Midlife — Client Edit</span>▶ Watch Edited Episode</button></div>
               </div>
             </article>
             <article class="res-spotlight bezel-shell sheen-card" id="client-vibrantsystems" data-result-service="casestudy growth">
@@ -598,7 +600,7 @@
                   </figure>
                 </div>
 
-                <div class="res-spot-foot"><p><strong>One-System Execution:</strong> Paired search-led YouTube SEO packaging with high-retention episode &amp; Shorts editing.</p><button type="button" class="res-play-btn vid-card" data-youtube="CRjhHCJB038" data-short="0"><span class="vid-title" hidden>Frances Eve — Holistretch™ — Client Edit</span>▶ Watch Edited Episode</button></div>
+                <div class="res-spot-foot"><p><strong>One-System Execution:</strong> Paired search-led YouTube SEO packaging with high-retention episode &amp; Shorts editing.</p><button type="button" class="res-play-btn vid-card" data-mp4="assets/videos/vid_CRjhHCJB038.mp4" data-short="0"><span class="vid-title" hidden>Frances Eve — Holistretch™ — Client Edit</span>▶ Watch Edited Episode</button></div>
               </div>
             </article>
             <article class="res-spotlight bezel-shell sheen-card" id="client-parentingneurodiverse" data-result-service="casestudy growth">
@@ -747,165 +749,376 @@
             </article>
           </div>
 
-          <!-- ADDITIONAL ACTIVE ROSTER CHANNELS -->
-          <div class="hf-suite-meta" style="margin-top: 56px;">
-            <h3>More Active Growth &amp; Video Editing Channels</h3>
-            <span>Click edited episodes to preview directly inside pAiThAN.Net</span>
-          </div>
+          
+            <div class="hf-suite-meta" style="margin-top: 52px;">
+              <h3>Additional Active YouTube Growth Channels</h3>
+              <span>Ongoing search positioning, metadata SEO &amp; monthly analytics led by Mr. Anik</span>
+            </div>
+            <div class="res-directory-grid">
+              <article class="res-client-card bezel-shell sheen-card" id="client-directionnotperfection">
+                <div class="res-client-inner">
+                  <div class="res-client-top">
+                    <img class="res-client-av" src="assets/clients/avatar_directionnotperfection.webp" alt="Direction Not Perfection Podcast" loading="lazy" />
+                    <div class="res-client-meta">
+                      <h3>Direction Not Perfection Podcast</h3>
+                      <div class="res-client-handle">@directionnotperfectionpodcast · Health &amp; Wellness Podcast</div>
+                    </div>
+                    <span class="roster-badge">YouTube Growth</span>
+                  </div>
+                  <p class="res-client-desc">Podcast episode SEO packaging, searchable title hooks, chapter/metadata structuring and thumbnail direction led by Mr. Anik.</p>
+                  <div class="res-client-foot">
+                    <span class="res-led-by">YouTube Growth · Led by Mr. Anik</span>
+                    <a class="res-book-link" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">Booking Mr. Anik →</a>
+                  </div>
+                </div>
+              </article>
 
-          <div class="res-directory-grid">
-            <article class="res-client-card bezel-shell sheen-card" id="client-directionnotperfection" data-result-service="growth">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_directionnotperfection.webp" alt="Direction Not Perfection Podcast" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Direction Not Perfection Podcast</h3>
-                    <div class="res-client-handle">@directionnotperfectionpodcast · Health &amp; Wellness Podcast</div>
+              <article class="res-client-card bezel-shell sheen-card" id="client-lynnewadsworth">
+                <div class="res-client-inner">
+                  <div class="res-client-top">
+                    <img class="res-client-av" src="assets/clients/avatar_lynnewadsworth.webp" alt="Lynne Wadsworth" loading="lazy" />
+                    <div class="res-client-meta">
+                      <h3>Lynne Wadsworth</h3>
+                      <div class="res-client-handle">@lynne-wadsworth · Holistic Menopause &amp; Wellness</div>
+                    </div>
+                    <span class="roster-badge">YouTube Growth</span>
                   </div>
-                  <span class="roster-badge">YouTube Growth</span>
-                </div>
-                <p class="res-client-desc">Podcast episode SEO packaging, searchable title hooks, chapter/metadata structuring and thumbnail direction led by Mr. Anik.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">YouTube Growth · Led by Mr. Anik</span>
-                  <a class="res-book-link" href="index.html#contact">Request Similar Growth Plan →</a>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-lynnewadsworth" data-result-service="growth">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_lynnewadsworth.webp" alt="Lynne Wadsworth" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Lynne Wadsworth</h3>
-                    <div class="res-client-handle">@lynne-wadsworth · Holistic Menopause &amp; Wellness</div>
+                  <p class="res-client-desc">High-intent health &amp; wellness keyword research, title/thumbnail CTR refinement and structured upload optimisation.</p>
+                  <div class="res-client-foot">
+                    <span class="res-led-by">YouTube Growth · Led by Mr. Anik</span>
+                    <a class="res-book-link" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">Booking Mr. Anik →</a>
                   </div>
-                  <span class="roster-badge">YouTube Growth</span>
                 </div>
-                <p class="res-client-desc">High-intent health &amp; wellness keyword research, title/thumbnail CTR refinement and structured upload optimisation.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">YouTube Growth · Led by Mr. Anik</span>
-                  <a class="res-book-link" href="index.html#contact">Request Similar Growth Plan →</a>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-mattgoodwin" data-result-service="editing">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_mattgoodwin.webp" alt="Matt Goodwin" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Matt Goodwin</h3>
-                    <div class="res-client-handle">@themattgoodwin · Real Estate, Law &amp; Interviews</div>
-                  </div>
-                  <span class="roster-badge is-mint">Video Editing</span>
-                </div>
-                <p class="res-client-desc">Multi-camera long-form podcast &amp; interview editing, opening hook re-cuts, clean audio polish and vertical 9:16 Shorts.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">Video Editing · Led by Dilruba Akter</span>
-                  <button type="button" class="res-play-btn vid-card" data-youtube="EX-3qITOCfU" data-short="0"><span class="vid-title" hidden>Matt Goodwin — Client Edit</span>▶ Watch Edited Episode</button>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-loriehartshorn" data-result-service="editing">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_loriehartshorn.webp" alt="Lorie Hartshorn" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Lorie Hartshorn</h3>
-                    <div class="res-client-handle">@loriehartshorn · Faith Coaching &amp; Podcast</div>
-                  </div>
-                  <span class="roster-badge is-mint">Video Editing</span>
-                </div>
-                <p class="res-client-desc">45–60 minute coaching &amp; interview episode editing, retention pacing, lower-thirds, styled captions and vertical Shorts.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">Video Editing · Led by Dilruba Akter</span>
-                  <button type="button" class="res-play-btn vid-card" data-youtube="jglU46pnib4" data-short="0"><span class="vid-title" hidden>Lorie Hartshorn — Client Edit</span>▶ Watch Edited Episode</button>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-evolutioncontent" data-result-service="editing">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_evolutioncontent.webp" alt="Evolution Content" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Evolution Content</h3>
-                    <div class="res-client-handle">@evolutioncontentservices · Documentary-Style Interviews</div>
-                  </div>
-                  <span class="roster-badge is-mint">Video Editing</span>
-                </div>
-                <p class="res-client-desc">Editorial story flow, crisp multi-guest pacing, sound levelling and vertical social/YouTube Shorts cutdowns.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">Video Editing · Led by Dilruba Akter</span>
-                  <button type="button" class="res-play-btn vid-card" data-youtube="6nd4ovWvc1I" data-short="0"><span class="vid-title" hidden>Evolution Content — Client Edit</span>▶ Watch Edited Episode</button>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-atthebrink" data-result-service="editing">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_atthebrink.webp" alt="At the Brink with Erica Brinker" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>At the Brink with Erica Brinker</h3>
-                    <div class="res-client-handle">@AtTheBrinkPodcast · Leadership &amp; Life-Pivot Podcast</div>
-                  </div>
-                  <span class="roster-badge is-mint">Video Editing</span>
-                </div>
-                <p class="res-client-desc">Emotional hook-first openings, 40+ minute podcast episode editing, kinetic captions and high-retention vertical Shorts.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">Video Editing · Led by Dilruba Akter</span>
-                  <button type="button" class="res-play-btn vid-card" data-youtube="thx8mofUfDg" data-short="0"><span class="vid-title" hidden>At the Brink with Erica Brinker — Client Edit</span>▶ Watch Edited Episode</button>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-courageousleaders" data-result-service="editing">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_courageousleaders.webp" alt="Courageous Leaders with Joanna Howes" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Courageous Leaders with Joanna Howes</h3>
-                    <div class="res-client-handle">@courageousleaderspodcast · Executive Leadership Podcast</div>
-                  </div>
-                  <span class="roster-badge is-mint">Video Editing</span>
-                </div>
-                <p class="res-client-desc">High-profile guest interview editing (including Angela Duckworth), tight opening hook structure, audio polish and vertical Shorts.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">Video Editing · Led by Dilruba Akter</span>
-                  <button type="button" class="res-play-btn vid-card" data-youtube="e2eB8Vepewc" data-short="0"><span class="vid-title" hidden>Courageous Leaders with Joanna Howes — Client Edit</span>▶ Watch Edited Episode</button>
-                </div>
-              </div>
-            </article>
-            <article class="res-client-card bezel-shell sheen-card" id="client-peereffect" data-result-service="editing">
-              <div class="res-client-inner">
-                <div class="res-client-top">
-                  <img class="res-client-av" src="assets/clients/avatar_peereffect.webp" alt="Peer Effect" loading="lazy" />
-                  <div class="res-client-meta">
-                    <h3>Peer Effect</h3>
-                    <div class="res-client-handle">@PeerEffect · Startup CEO &amp; Founder Advisory</div>
-                  </div>
-                  <span class="roster-badge is-mint">Video Editing</span>
-                </div>
-                <p class="res-client-desc">Crisp founder talking-head pacing, pattern interrupts, clean motion callouts and punchy 9:16 YouTube Shorts.</p>
-                <div class="res-client-foot">
-                  <span class="res-led-by">Video Editing · Led by Dilruba Akter</span>
-                  <button type="button" class="res-play-btn vid-card" data-youtube="imo7tZKQRgI" data-short="0"><span class="vid-title" hidden>Peer Effect — Client Edit</span>▶ Watch Edited Episode</button>
-                </div>
-              </div>
-            </article>
-          </div>
+              </article>
+            </div>
 
-          <div id="client-voices" style="margin-top: 56px;">
-            <div class="callout-shell bezel-shell sheen-card">
-              <div class="callout-plate">
-                <div>
-                  <h3>Work with <span class="inline-brand"><span class="ib-p">pAiThAN</span><span class="ib-n">.Net</span></span></h3>
-                  <p>Every channel above had strong content that searchers couldn't find. Start with a Free 2-Video Optimization with Mr. Anik or a Free 48-Hour Sample Edit with Dilruba Akter.</p>
-                </div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div style="margin-top: 52px;">
+              <div class="callout-shell bezel-shell sheen-card">
+                <div class="callout-plate">
+                  <div>
+                    <h3>Free 2-Video Optimization</h3>
+                    <p>Start with a focused review of two selected videos — new titles, descriptions, tags and thumbnail direction, shared with you for review before anything goes live.</p>
+                  </div>
                   <a class="btn btn-cyan" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">Booking Mr. Anik</a>
-                  <a class="btn btn-paper" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Booking Dilruba</a>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- ==================== PANE 2: VIDEO EDITING PORTFOLIO (SHAREABLE ?service=video-editing) ==================== -->
+          <div class="res-pane" id="resEditingPane" hidden>
+            <div class="res-edit-filter-bar">
+              <div class="byline" style="margin-top:0">
+                <img src="assets/dilruba.webp" alt="Dilruba Akter" />
+                <span>Edited &amp; Led by <strong>Dilruba Akter</strong> · Co-Founder &amp; Video Editor</span>
+              </div>
+
+              <div class="hf-segmented" data-segmented="videos" role="tablist" aria-label="Video format filter">
+                <span class="hf-seg-pill" aria-hidden="true"></span>
+                <button class="hf-tab" type="button" role="tab" aria-selected="true" data-target="all">All Videos</button>
+                <button class="hf-tab" type="button" role="tab" aria-selected="false" data-target="podcast">Podcast &amp; Interview</button>
+                <button class="hf-tab" type="button" role="tab" aria-selected="false" data-target="talking">Talking-Head</button>
+                <button class="hf-tab" type="button" role="tab" aria-selected="false" data-target="shorts">YouTube Shorts</button>
+              </div>
+            </div>
+
+            <div data-vid-section="longform_group">
+              <div class="vid-grid-full">
+              <article class="vid-card bezel-shell sheen-card" id="edit-courageousleaders" data-vid-cat="podcast" data-mp4="assets/videos/vid_e2eB8Vepewc.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_e2eB8Vepewc.webp" alt="Angela Duckworth: Stop Trying To Change Yourself, Do This Instead" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Podcast &amp; Interview</span>
+                  <span class="vid-dur">43:17</span>
+                  <span class="vid-play" aria-label="Play Angela Duckworth: Stop Trying To Change Yourself, Do This Instead">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Angela Duckworth: Stop Trying To Change Yourself, Do This Instead</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_courageousleaders.webp" alt="" loading="lazy" />
+                    <span>Courageous Leaders with Joanna Howes</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-peereffect" data-vid-cat="talking" data-mp4="assets/videos/vid_imo7tZKQRgI.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_imo7tZKQRgI.webp" alt="How To Identify A Players In Your Hiring Process" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Talking-Head Videos</span>
+                  <span class="vid-dur">15:15</span>
+                  <span class="vid-play" aria-label="Play How To Identify A Players In Your Hiring Process">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">How To Identify A Players In Your Hiring Process</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_peereffect.webp" alt="" loading="lazy" />
+                    <span>Peer Effect</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-holistretch" data-vid-cat="longform" data-mp4="assets/videos/vid_CRjhHCJB038.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_CRjhHCJB038.webp" alt="5 Tips on How to Calm Down Fast" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Long-form Videos</span>
+                  <span class="vid-dur">18:49</span>
+                  <span class="vid-play" aria-label="Play 5 Tips on How to Calm Down Fast">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">5 Tips on How to Calm Down Fast</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_holistretch.webp" alt="" loading="lazy" />
+                    <span>Holistretch™ with Frances Eve</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-loriehartshorn" data-vid-cat="podcast" data-mp4="assets/videos/vid_jglU46pnib4.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_jglU46pnib4.webp" alt="Ep. 70 | Know Your Authority in Christ with Melanie Cox" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Podcast &amp; Interview</span>
+                  <span class="vid-dur">47:48</span>
+                  <span class="vid-play" aria-label="Play Ep. 70 | Know Your Authority in Christ with Melanie Cox">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Ep. 70 | Know Your Authority in Christ with Melanie Cox</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_loriehartshorn.webp" alt="" loading="lazy" />
+                    <span>Lorie Hartshorn</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-mattgoodwin" data-vid-cat="podcast" data-mp4="assets/videos/vid_EX-3qITOCfU.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_EX-3qITOCfU.webp" alt="How to Buy a Home With Confidence | Mortgage Secrets From a Top Lender" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Podcast &amp; Interview</span>
+                  <span class="vid-dur">1:06:18</span>
+                  <span class="vid-play" aria-label="Play How to Buy a Home With Confidence | Mortgage Secrets From a Top Lender">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">How to Buy a Home With Confidence | Mortgage Secrets From a Top Lender</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_mattgoodwin.webp" alt="" loading="lazy" />
+                    <span>Matt Goodwin</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-yourcreativemidlife" data-vid-cat="podcast" data-mp4="assets/videos/vid_IFKS9xb2olQ.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_IFKS9xb2olQ.webp" alt="Making Art Practice Accessible with Samantha Dunne" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Podcast &amp; Interview</span>
+                  <span class="vid-dur">40:32</span>
+                  <span class="vid-play" aria-label="Play Making Art Practice Accessible with Samantha Dunne">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Making Art Practice Accessible with Samantha Dunne</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_yourcreativemidlife.webp" alt="" loading="lazy" />
+                    <span>Your Creative Midlife</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-evolutioncontent" data-vid-cat="podcast" data-mp4="assets/videos/vid_6nd4ovWvc1I.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_6nd4ovWvc1I.webp" alt="S3 EP7: Shannon McKinstrie on Instagram Storytelling &amp; AI" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Documentary Interview</span>
+                  <span class="vid-dur">48:21</span>
+                  <span class="vid-play" aria-label="Play S3 EP7: Shannon McKinstrie on Instagram Storytelling &amp; AI">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">S3 EP7: Shannon McKinstrie on Instagram Storytelling &amp; AI</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_evolutioncontent.webp" alt="" loading="lazy" />
+                    <span>Evolution Content</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" id="edit-atthebrink" data-vid-cat="podcast" data-mp4="assets/videos/vid_thx8mofUfDg.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_thx8mofUfDg.webp" alt="He Lost Both Parents at 11. Everything He Designs Is for His Mom." loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Podcast &amp; Interview</span>
+                  <span class="vid-dur">44:52</span>
+                  <span class="vid-play" aria-label="Play He Lost Both Parents at 11. Everything He Designs Is for His Mom.">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">He Lost Both Parents at 11. Everything He Designs Is for His Mom.</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_atthebrink.webp" alt="" loading="lazy" />
+                    <span>At the Brink with Erica Brinker</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card" data-vid-cat="talking" data-mp4="assets/videos/vid_rTqOqYE0XIo.mp4" data-short="0">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_rTqOqYE0XIo.webp" alt="How To Design Your CEO Role As A Startup Founder" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>Talking-Head Videos</span>
+                  <span class="vid-dur">12:07</span>
+                  <span class="vid-play" aria-label="Play How To Design Your CEO Role As A Startup Founder">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">How To Design Your CEO Role As A Startup Founder</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_peereffect.webp" alt="" loading="lazy" />
+                    <span>Peer Effect</span>
+                  </div>
+                </div>
+              </article>
+              </div>
+            </div>
+
+            <div data-vid-section="shorts" style="margin-top: 48px;">
+              <div class="hf-suite-meta">
+                <h3>Client YouTube Shorts (9:16)</h3>
+                <span>Hook-first vertical cuts · styled captions &amp; sound polish</span>
+              </div>
+              <div class="shorts-grid-full six-shorts">
+              <article class="vid-card bezel-shell sheen-card is-short" data-vid-cat="shorts" data-mp4="assets/videos/vid_wbVgTz6uaxo.mp4" data-short="1">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_wbVgTz6uaxo.webp" alt="Unlock Abundance: The Power of Energetic Lightening" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>YouTube Shorts</span>
+                  
+                  <span class="vid-play" aria-label="Play Unlock Abundance: The Power of Energetic Lightening">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Unlock Abundance: The Power of Energetic Lightening</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_holistretch.webp" alt="" loading="lazy" />
+                    <span>Holistretch™</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card is-short" data-vid-cat="shorts" data-mp4="assets/videos/vid_oL1gHWvnToY.mp4" data-short="1">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_oL1gHWvnToY.webp" alt="Closing Table Emotions: Chaos, Nerves &amp; Gratitude" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>YouTube Shorts</span>
+                  
+                  <span class="vid-play" aria-label="Play Closing Table Emotions: Chaos, Nerves &amp; Gratitude">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Closing Table Emotions: Chaos, Nerves &amp; Gratitude</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_mattgoodwin.webp" alt="" loading="lazy" />
+                    <span>Matt Goodwin</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card is-short" data-vid-cat="shorts" data-mp4="assets/videos/vid_OQl5wNmr08c.mp4" data-short="1">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_OQl5wNmr08c.webp" alt="Maxxing Kingdom Impact Like Never Before" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>YouTube Shorts</span>
+                  
+                  <span class="vid-play" aria-label="Play Maxxing Kingdom Impact Like Never Before">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Maxxing Kingdom Impact Like Never Before</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_loriehartshorn.webp" alt="" loading="lazy" />
+                    <span>Lorie Hartshorn</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card is-short" data-vid-cat="shorts" data-mp4="assets/videos/vid_4Jk8eXEDexE.mp4" data-short="1">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_4Jk8eXEDexE.webp" alt="You Only Get This Frustrated With People Who Matter" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>YouTube Shorts</span>
+                  
+                  <span class="vid-play" aria-label="Play You Only Get This Frustrated With People Who Matter">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">You Only Get This Frustrated With People Who Matter</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_peereffect.webp" alt="" loading="lazy" />
+                    <span>Peer Effect</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card is-short" data-vid-cat="shorts" data-mp4="assets/videos/vid_Yu5e8kQtx7Q.mp4" data-short="1">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_Yu5e8kQtx7Q.webp" alt="Yes Day for the Kids? Definitely, Maybe!" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>YouTube Shorts</span>
+                  
+                  <span class="vid-play" aria-label="Play Yes Day for the Kids? Definitely, Maybe!">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Yes Day for the Kids? Definitely, Maybe!</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_atthebrink.webp" alt="" loading="lazy" />
+                    <span>At the Brink</span>
+                  </div>
+                </div>
+              </article>
+              <article class="vid-card bezel-shell sheen-card is-short" data-vid-cat="shorts" data-mp4="assets/videos/vid_sre4IF394r4.mp4" data-short="1">
+                <div class="vid-screen">
+                  <img class="vid-thumb" src="assets/clients/yt_sre4IF394r4.webp" alt="Hard Work Isn’t Always the Answer | Angela Duckworth" loading="lazy" />
+                  <span class="vid-tag"><span class="role-dot"></span>YouTube Shorts</span>
+                  
+                  <span class="vid-play" aria-label="Play Hard Work Isn’t Always the Answer | Angela Duckworth">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="vid-scrub" aria-hidden="true"></div>
+                </div>
+                <div class="vid-meta">
+                  <div class="vid-title">Hard Work Isn’t Always the Answer | Angela Duckworth</div>
+                  <div class="vid-chan-line">
+                    <img src="assets/clients/avatar_courageousleaders.webp" alt="" loading="lazy" />
+                    <span>Courageous Leaders</span>
+                  </div>
+                </div>
+              </article>
+              </div>
+            </div>
+
+            <div style="margin-top: 52px;">
+              <div class="callout-shell bezel-shell sheen-card">
+                <div class="callout-plate">
+                  <div>
+                    <h3>Free 48-Hour Sample Edit for Your Channel</h3>
+                    <p>See what we can do with your own footage — one episode opening re-cut as a hook, plus one finished Short with styled captions, delivered free in 48 hours before you commit.</p>
+                  </div>
+                  <a class="btn btn-cyan" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Booking Dilruba</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
     </main>

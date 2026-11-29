@@ -473,6 +473,56 @@
     if (b) b.hidden = resolved !== 'both';
   }
 
+  // Helper to activate YouTube Growth vs Video Editing pane on results.html + sync shareable URL
+  function setResultsService(serviceKey, pushUrl) {
+    var isEdit = serviceKey === 'video-editing' || serviceKey === 'editing';
+    var normKey = isEdit ? 'video-editing' : 'youtube-growth';
+    var gPane = document.getElementById('resGrowthPane');
+    var ePane = document.getElementById('resEditingPane');
+    if (gPane) gPane.hidden = isEdit;
+    if (ePane) ePane.hidden = !isEdit;
+
+    var kicker = document.getElementById('resHeroKicker');
+    var heading = document.getElementById('resHeroTitle');
+    var desc = document.getElementById('resHeroDesc');
+    if (kicker && heading && desc) {
+      if (isEdit) {
+        kicker.textContent = 'Client Video Editing Portfolio · Led by Dilruba Akter';
+        heading.innerHTML = '<span class="inline-brand"><span class="ib-p">pAiThAN</span><span class="ib-n">.Net</span></span> Video Editing Portfolio';
+        desc.textContent = 'Real podcast interviews, founder talking-head videos, coaching episodes and vertical YouTube Shorts edited for retention, clarity and story flow — 100% ad-free playback right inside our studio.';
+      } else {
+        kicker.textContent = '8 Verified Case Studies · 16 YouTube Studio Screenshots';
+        heading.innerHTML = '<span class="inline-brand"><span class="ib-p">pAiThAN</span><span class="ib-n">.Net</span></span> Growth Case Studies';
+        desc.textContent = 'Titles, descriptions, tags and thumbnails rebuilt around what each channel\'s audience actually searches for — no ads, no bought views, and no change to the client\'s content itself.';
+      }
+    }
+
+    var resSeg = document.querySelector('[data-segmented="results"]');
+    if (resSeg) {
+      var pill = resSeg.querySelector('.hf-seg-pill');
+      resSeg.querySelectorAll('.hf-tab').forEach(function (t) {
+        var on = t.getAttribute('data-target') === normKey;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on && pill) {
+          resSeg.classList.add('has-pill');
+          pill.style.width = t.offsetWidth + 'px';
+          pill.style.transform = 'translateX(' + (t.offsetLeft - 4) + 'px)';
+        }
+      });
+    }
+
+    if (pushUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('service', normKey);
+      if (isEdit && url.hash && url.hash.indexOf('#client-') === 0) {
+        url.hash = '';
+      } else if (!isEdit && url.hash && url.hash.indexOf('#edit-') === 0) {
+        url.hash = '';
+      }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+  }
+
   // Sliding Segmented Switchers
   document.querySelectorAll('[data-segmented]').forEach(function (seg) {
     var pill = seg.querySelector('.hf-seg-pill');
@@ -508,9 +558,19 @@
             sec.hidden = sCat === 'longform_group' ? (target === 'shorts') : !(target === 'all' || target === sCat);
           });
         } else if (mode === 'results') {
-          document.querySelectorAll('[data-result-service]').forEach(function (card) {
-            var sv = card.getAttribute('data-result-service') || '';
-            card.hidden = !(target === 'all' || sv.indexOf(target) !== -1);
+          setResultsService(target, true);
+          // Re-measure nested video segmented pill when Video Editing pane becomes visible
+          requestAnimationFrame(function () {
+            var vSeg = document.querySelector('#resEditingPane [data-segmented="videos"]');
+            if (vSeg) {
+              var vCur = vSeg.querySelector('.hf-tab[aria-selected="true"]');
+              var vPill = vSeg.querySelector('.hf-seg-pill');
+              if (vCur && vPill && vCur.offsetWidth > 0) {
+                vSeg.classList.add('has-pill');
+                vPill.style.width = vCur.offsetWidth + 'px';
+                vPill.style.transform = 'translateX(' + (vCur.offsetLeft - 4) + 'px)';
+              }
+            }
           });
         }
         if (refreshOffsets) setTimeout(refreshOffsets, 50);
@@ -519,13 +579,40 @@
 
     window.addEventListener('resize', function () {
       var cur = seg.querySelector('.hf-tab[aria-selected="true"]');
-      if (cur) movePill(cur);
+      if (cur && cur.offsetWidth > 0) movePill(cur);
     }, { passive: true });
     var init = seg.querySelector('.hf-tab[aria-selected="true"]');
-    if (init) requestAnimationFrame(function () { movePill(init); });
+    if (init) requestAnimationFrame(function () { if (init.offsetWidth > 0) movePill(init); });
   });
 
-  // Cinema Video & Screenshot Lightbox Modal
+  // Auto-select Results service tab from URL (?service=video-editing or #edit-...)
+  if (pageKey === 'results') {
+    try {
+      var sp = new URLSearchParams(window.location.search).get('service') || '';
+      var hh = window.location.hash || '';
+      if (sp === 'video-editing' || sp === 'editing' || hh === '#video-editing' || hh.indexOf('#edit-') === 0) {
+        requestAnimationFrame(function () {
+          setResultsService('video-editing', false);
+          var vSeg = document.querySelector('#resEditingPane [data-segmented="videos"]');
+          if (vSeg) {
+            var vCur = vSeg.querySelector('.hf-tab[aria-selected="true"]');
+            var vPill = vSeg.querySelector('.hf-seg-pill');
+            if (vCur && vPill && vCur.offsetWidth > 0) {
+              vSeg.classList.add('has-pill');
+              vPill.style.width = vCur.offsetWidth + 'px';
+              vPill.style.transform = 'translateX(' + (vCur.offsetLeft - 4) + 'px)';
+            }
+          }
+          if (hh && hh.indexOf('#edit-') === 0) {
+            var targetEl = document.querySelector(hh);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      }
+    } catch (e) {}
+  }
+
+  // Cinema Video & Screenshot Lightbox Modal (100% Ad-Free Native MP4 Priority!)
   var modal = document.getElementById('videoModal');
   var modalStage = document.getElementById('videoModalStage');
   var modalClose = document.getElementById('videoModalClose');
@@ -542,8 +629,11 @@
   if (modal && modalStage) {
     document.querySelectorAll('.vid-card').forEach(function (card) {
       card.addEventListener('click', function () {
-        var yt = card.getAttribute('data-youtube');
         var mp4 = card.getAttribute('data-mp4');
+        var gdrive = card.getAttribute('data-gdrive');
+        var yt = card.getAttribute('data-youtube');
+        var posterImg = card.querySelector('.vid-thumb');
+        var poster = posterImg ? posterImg.getAttribute('src') : '';
         var title = (card.querySelector('.vid-title') || {}).textContent || 'Sample Edit';
         var modalBox = modal.querySelector('.vid-modal-box');
         if (modalBox) {
@@ -551,10 +641,12 @@
           modalBox.classList.toggle('is-short-modal', card.getAttribute('data-short') === '1');
         }
         modal.hidden = false;
-        if (yt) {
-          modalStage.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + encodeURIComponent(yt) + '?autoplay=1" title="Video player" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe>';
-        } else if (mp4) {
-          modalStage.innerHTML = '<video src="' + mp4 + '" controls autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>';
+        if (mp4) {
+          modalStage.innerHTML = '<video src="' + mp4 + '"' + (poster ? ' poster="' + poster + '"' : '') + ' controls autoplay playsinline preload="auto" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>';
+        } else if (gdrive) {
+          modalStage.innerHTML = '<iframe width="100%" height="100%" src="https://drive.google.com/file/d/' + encodeURIComponent(gdrive) + '/preview" title="Video player" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe>';
+        } else if (yt) {
+          modalStage.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0" title="Video player" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe>';
         } else {
           modalStage.innerHTML = '<div style="max-width:440px"><div class="studio-pill" style="margin-bottom:14px"><span class="studio-pill-dot"></span><span>Video Slot Ready</span></div><h3 style="font-size:24px">' + title + '</h3><p style="color:#9eabbc;margin:10px 0 22px;font-size:15px">Schedule a custom 48-hour Free Sample Edit with Dilruba Akter.</p><a class="btn btn-cyan" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Booking Dilruba</a></div>';
         }
