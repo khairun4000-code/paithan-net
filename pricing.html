@@ -46,7 +46,7 @@
             <div class="sec-head">
               <h1>Simple, Honest Pricing</h1>
               <p>Two services, two price lists — pick growth, editing, or both. No hidden fees, cancel anytime.</p>
-              <a class="pf-quick-jump" href="#planFinder"><span class="pf-qj-dot"></span>Not sure which package fits your channel? Match your setup below ↓</a>
+              <a class="pf-quick-jump" href="#planFinder"><span class="pf-qj-dot"></span>Not sure which package fits your channel? Match your plan below ↓</a>
             </div>
 
             <div class="hf-segmented" data-segmented="pricing" role="tablist" aria-label="Pricing service selector">
@@ -279,27 +279,35 @@
                   <span class="studio-pill-dot"></span>
                   <span>Channel Scope &amp; Plan Matcher</span>
                 </div>
-                <h2 class="pm-heading">Which Setup Fits Your Channel?</h2>
-                <p class="pm-sub">Pick a creator profile or customise your monthly upload cadence — see which founder-led package matches your exact stage.</p>
+                <h2 class="pm-heading">Which Plan Fits Your Channel?</h2>
+                <p class="pm-sub">Pick a quick channel profile or choose your service &amp; monthly video count — see the exact plan for your budget and stage.</p>
               </div>
 
-              <!-- 1-CLICK CREATOR PRESET PROFILES (100% ORIGINAL YOUTUBE STUDIO UX) -->
-              <div class="pm-presets" role="group" aria-label="Quick creator presets">
-                <button type="button" class="pm-preset is-active" data-pm-preset="coach">
+              <!-- 1-CLICK CHANNEL PROFILES (COVERS STARTER $120, BASIC $199, GROWTH $299, STANDARD $395, FULL SYSTEM & SHORTS!) -->
+              <div class="pm-presets" role="group" aria-label="Quick channel profiles">
+                <button type="button" class="pm-preset" data-pm-preset="starter">
                   <span class="pm-preset-dot"></span>
-                  <span>Growing Coach / Educator</span>
+                  <span>Starter SEO · $120</span>
                 </button>
-                <button type="button" class="pm-preset" data-pm-preset="editor">
+                <button type="button" class="pm-preset" data-pm-preset="basic">
                   <span class="pm-preset-dot"></span>
-                  <span>Weekly Creator (Editing)</span>
+                  <span>Basic Editing · $199</span>
+                </button>
+                <button type="button" class="pm-preset is-active" data-pm-preset="growth">
+                  <span class="pm-preset-dot"></span>
+                  <span>Full Growth · $299</span>
+                </button>
+                <button type="button" class="pm-preset" data-pm-preset="standard">
+                  <span class="pm-preset-dot"></span>
+                  <span>Standard Editing · $395</span>
                 </button>
                 <button type="button" class="pm-preset" data-pm-preset="full">
                   <span class="pm-preset-dot"></span>
-                  <span>Done-For-You Channel</span>
+                  <span>Both Services (One-System)</span>
                 </button>
                 <button type="button" class="pm-preset" data-pm-preset="shorts">
                   <span class="pm-preset-dot"></span>
-                  <span>Viral Shorts Engine</span>
+                  <span>Shorts Only · $25–35</span>
                 </button>
               </div>
             </div>
@@ -307,50 +315,50 @@
             <div class="pm-grid">
               <!-- LEFT: YOUTUBE CHANNEL WORKFLOW BUILDER -->
               <div class="pm-builder sheen-card">
-                <!-- BLOCK A: CHANNEL FOCUS -->
+                <!-- BLOCK A: SERVICE & EDITING LEVEL -->
                 <div class="pm-block">
                   <div class="pm-block-head">
-                    <span class="pm-block-kicker">A · Channel Priorities</span>
-                    <span class="pm-block-hint">Select one or combine multiple</span>
+                    <span class="pm-block-kicker">A · Choose What You Need</span>
+                    <span class="pm-block-hint">Click one service — or combine Growth + Editing</span>
                   </div>
 
-                  <div class="pm-focus-grid" role="group" aria-label="Channel priorities">
+                  <div class="pm-focus-grid" role="group" aria-label="Service selection">
                     <button type="button" class="pm-focus-card is-on" data-pm-focus="seo" aria-pressed="true">
                       <div class="pm-focus-icon">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg>
                       </div>
                       <div class="pm-focus-body">
                         <div class="pm-focus-top">
-                          <strong>YouTube SEO &amp; Discovery</strong>
+                          <strong>YouTube Growth &amp; SEO</strong>
                           <span class="pm-focus-state">Active</span>
                         </div>
-                        <p>Search ranking, titles, metadata &amp; positioning by Mr. Anik</p>
+                        <p>Starter ($120) or Growth ($299) · SEO, titles &amp; strategy by Mr. Anik</p>
                       </div>
                     </button>
 
-                    <button type="button" class="pm-focus-card" data-pm-focus="retention" aria-pressed="false">
+                    <button type="button" class="pm-focus-card" data-pm-focus="basic_edit" aria-pressed="false">
+                      <div class="pm-focus-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+                      </div>
+                      <div class="pm-focus-body">
+                        <div class="pm-focus-top">
+                          <strong>Basic Video Editing</strong>
+                          <span class="pm-focus-state">Select</span>
+                        </div>
+                        <p>From $199/mo · Clean cuts, smooth pacing &amp; basic captions by Dilruba</p>
+                      </div>
+                    </button>
+
+                    <button type="button" class="pm-focus-card" data-pm-focus="pro_edit" aria-pressed="false">
                       <div class="pm-focus-icon">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                       </div>
                       <div class="pm-focus-body">
                         <div class="pm-focus-top">
-                          <strong>Retention Video Editing</strong>
+                          <strong>Standard Retention Editing</strong>
                           <span class="pm-focus-state">Select</span>
                         </div>
-                        <p>Hook re-cuts, pacing, motion graphics &amp; captions by Dilruba</p>
-                      </div>
-                    </button>
-
-                    <button type="button" class="pm-focus-card is-on" data-pm-focus="ctr" aria-pressed="true">
-                      <div class="pm-focus-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5.5-5.5L7 19"/></svg>
-                      </div>
-                      <div class="pm-focus-body">
-                        <div class="pm-focus-top">
-                          <strong>CTR &amp; Thumbnail Direction</strong>
-                          <span class="pm-focus-state">Active</span>
-                        </div>
-                        <p>Outlier research, packaging angles &amp; higher click-through</p>
+                        <p>From $395/mo · Hook re-cuts, motion graphics &amp; styled captions</p>
                       </div>
                     </button>
 
@@ -360,77 +368,77 @@
                       </div>
                       <div class="pm-focus-body">
                         <div class="pm-focus-top">
-                          <strong>9:16 Vertical Shorts</strong>
+                          <strong>YouTube Shorts (9:16)</strong>
                           <span class="pm-focus-state">Select</span>
                         </div>
-                        <p>Hook-first vertical clips with styled captions &amp; sound polish</p>
+                        <p>$25–35/Short · Hook-first vertical cuts, captions &amp; sound polish</p>
                       </div>
                     </button>
                   </div>
                 </div>
 
-                <!-- BLOCK B: UPLOAD CADENCE STEPPERS + SMOOTH STUDIO BAR -->
+                <!-- BLOCK B: MONTHLY VIDEOS & SHORTS -->
                 <div class="pm-block">
                   <div class="pm-block-head">
-                    <span class="pm-block-kicker">B · Monthly Upload Cadence</span>
-                    <span class="pm-block-hint">Tap a preset count or slide smoothly</span>
+                    <span class="pm-block-kicker">B · Monthly Video Volume</span>
+                    <span class="pm-block-hint">4–5 videos fits Starter/Basic · 8–12 fits Growth</span>
                   </div>
 
                   <div class="pm-cadence-box">
                     <div class="pm-cadence-row">
                       <div class="pm-cadence-meta">
-                        <span class="pm-cadence-title">16:9 Long-Form Episodes</span>
-                        <span class="pm-cadence-val" id="pmLongBadge"><strong>8 episodes</strong> / month</span>
+                        <span class="pm-cadence-title">Long-Form Videos</span>
+                        <span class="pm-cadence-val" id="pmLongBadge"><strong>10 videos</strong> / month</span>
                       </div>
                       <div class="pm-step-pills" data-pm-stepper="long">
                         <button type="button" data-val="0">0</button>
-                        <button type="button" data-val="4">4/mo</button>
-                        <button type="button" data-val="8" class="is-on">8/mo</button>
-                        <button type="button" data-val="12">12/mo</button>
-                        <button type="button" data-val="16">16+/mo</button>
+                        <button type="button" data-val="4">4 Videos</button>
+                        <button type="button" data-val="10" class="is-on">10 Videos</button>
+                        <button type="button" data-val="12">12 Videos</button>
+                        <button type="button" data-val="16">15+ Videos</button>
                       </div>
                     </div>
                     <div class="pm-bar-wrap">
-                      <div class="pm-bar-fill" id="pmLongFill" style="width: 50%"></div>
-                      <input type="range" class="pm-bar-input" id="pmLongRange" min="0" max="16" step="1" value="8" aria-label="Long-form episodes per month" />
+                      <div class="pm-bar-fill" id="pmLongFill" style="width: 62.5%"></div>
+                      <input type="range" class="pm-bar-input" id="pmLongRange" min="0" max="16" step="1" value="10" aria-label="Long-form videos per month" />
                     </div>
                   </div>
 
                   <div class="pm-cadence-box">
                     <div class="pm-cadence-row">
                       <div class="pm-cadence-meta">
-                        <span class="pm-cadence-title">9:16 YouTube Shorts</span>
-                        <span class="pm-cadence-val" id="pmShortsBadge"><strong>4 Shorts</strong> / month</span>
+                        <span class="pm-cadence-title">YouTube Shorts</span>
+                        <span class="pm-cadence-val" id="pmShortsBadge"><strong>0 Shorts</strong> / month</span>
                       </div>
                       <div class="pm-step-pills" data-pm-stepper="shorts">
-                        <button type="button" data-val="0">0</button>
-                        <button type="button" data-val="4" class="is-on">4/mo</button>
-                        <button type="button" data-val="8">8/mo</button>
-                        <button type="button" data-val="12">12/mo</button>
-                        <button type="button" data-val="20">20/mo</button>
+                        <button type="button" data-val="0" class="is-on">0</button>
+                        <button type="button" data-val="4">4 Shorts</button>
+                        <button type="button" data-val="8">8 Shorts</button>
+                        <button type="button" data-val="12">12 Shorts</button>
+                        <button type="button" data-val="20">20 Shorts</button>
                       </div>
                     </div>
                     <div class="pm-bar-wrap">
-                      <div class="pm-bar-fill is-alt" id="pmShortsFill" style="width: 20%"></div>
-                      <input type="range" class="pm-bar-input" id="pmShortsRange" min="0" max="20" step="1" value="4" aria-label="YouTube Shorts per month" />
+                      <div class="pm-bar-fill is-alt" id="pmShortsFill" style="width: 0%"></div>
+                      <input type="range" class="pm-bar-input" id="pmShortsRange" min="0" max="20" step="1" value="0" aria-label="YouTube Shorts per month" />
                     </div>
                   </div>
                 </div>
 
-                <!-- BLOCK C: MUST-HAVE EXTRAS -->
+                <!-- BLOCK C: OPTIONAL PRO UPGRADES -->
                 <div class="pm-block is-last">
                   <div class="pm-block-head">
-                    <span class="pm-block-kicker">C · Workflow Deliverables</span>
+                    <span class="pm-block-kicker">C · Optional Pro Deliverables</span>
                     <button type="button" class="pm-text-action" id="pmToggleExtras">Select all 6</button>
                   </div>
 
-                  <div class="pm-tags" role="group" aria-label="Workflow deliverables">
-                    <button type="button" class="pm-tag is-on" data-pm-tag="competitor" aria-pressed="true">Niche &amp; Competitor Research</button>
-                    <button type="button" class="pm-tag is-on" data-pm-tag="calls" aria-pressed="true">1-on-1 Founder Strategy Calls</button>
-                    <button type="button" class="pm-tag is-on" data-pm-tag="report" aria-pressed="true">Monthly Analytics Report</button>
+                  <div class="pm-tags" role="group" aria-label="Optional pro deliverables">
+                    <button type="button" class="pm-tag" data-pm-tag="competitor" aria-pressed="false">Niche &amp; Competitor Research</button>
+                    <button type="button" class="pm-tag" data-pm-tag="thumb_dir" aria-pressed="false">Full Thumbnail Direction</button>
+                    <button type="button" class="pm-tag" data-pm-tag="report" aria-pressed="false">Monthly Performance Report</button>
                     <button type="button" class="pm-tag" data-pm-tag="hooks" aria-pressed="false">First-30s Hook Re-cuts</button>
-                    <button type="button" class="pm-tag" data-pm-tag="motion" aria-pressed="false">Motion Graphics &amp; B-Roll</button>
-                    <button type="button" class="pm-tag" data-pm-tag="steady" aria-pressed="false">Clean Weekly Cutdowns</button>
+                    <button type="button" class="pm-tag" data-pm-tag="motion" aria-pressed="false">Motion Graphics &amp; Styled Captions</button>
+                    <button type="button" class="pm-tag" data-pm-tag="biweekly" aria-pressed="false">Bi-Weekly Scale Calls</button>
                   </div>
                 </div>
               </div>
@@ -440,9 +448,9 @@
                 <!-- TRACK LOCK TABS -->
                 <div class="pm-track-tabs" role="tablist" aria-label="Recommendation track">
                   <button type="button" class="pm-track-btn is-on" data-pm-track="auto">Smart Match</button>
-                  <button type="button" class="pm-track-btn" data-pm-track="growth">Growth</button>
-                  <button type="button" class="pm-track-btn" data-pm-track="editing">Editing</button>
-                  <button type="button" class="pm-track-btn" data-pm-track="both">One-System</button>
+                  <button type="button" class="pm-track-btn" data-pm-track="growth">Growth Only</button>
+                  <button type="button" class="pm-track-btn" data-pm-track="editing">Editing Only</button>
+                  <button type="button" class="pm-track-btn" data-pm-track="both">Both Services</button>
                 </div>
 
                 <!-- SCULPTED FOUNDER BLUEPRINT PLATE -->
@@ -453,7 +461,7 @@
                     </div>
                     <div class="pm-founder-meta">
                       <span class="pm-founder-lbl" id="pmFounderRole">Direct Founder Execution · Mr. Anik</span>
-                      <span class="pm-match-badge" id="pmMatchBadge">✦ Ideal Channel Fit</span>
+                      <span class="pm-match-badge" id="pmMatchBadge">✦ Recommended Fit</span>
                     </div>
                   </div>
 
@@ -479,23 +487,23 @@
                   </a>
                 </div>
 
-                <!-- 100% ORIGINAL YOUTUBE 4-WEEK PUBLISHING CADENCE VISUALIZER -->
+                <!-- 4-WEEK YOUTUBE UPLOAD BREAKDOWN -->
                 <div class="pm-calendar-card">
                   <div class="pm-cal-head">
-                    <span>Your 4-Week Publishing Cadence</span>
-                    <strong id="pmCalSummary">2 episodes + 1 Short / week</strong>
+                    <span>Weekly Upload Breakdown</span>
+                    <strong id="pmCalSummary">~2–3 videos / week</strong>
                   </div>
                   <div class="pm-weeks-grid" id="pmWeeksGrid" aria-hidden="true"></div>
                   <div class="pm-cal-legend">
-                    <span><i class="pm-leg-bar"></i>16:9 Episode</span>
-                    <span><i class="pm-leg-short"></i>9:16 Short</span>
+                    <span><i class="pm-leg-bar"></i>Long-Form Video</span>
+                    <span><i class="pm-leg-short"></i>YouTube Short</span>
                   </div>
                 </div>
 
                 <!-- INCLUDED DELIVERABLES -->
                 <div class="pm-deliverables">
                   <div class="pm-deliv-head">
-                    <span>Included in your setup</span>
+                    <span>Included in this package</span>
                     <span id="pmGuaranteeTag">No junior hand-offs</span>
                   </div>
                   <ul class="pm-deliv-list" id="pmDelivList"></ul>
