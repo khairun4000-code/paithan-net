@@ -12,7 +12,7 @@
       s1: [0.561, 0.486, 1.000],        // #8F7CFF Soft Violet Glow
       c2: [0.478, 1.000, 0.714],        // #7AFFB6 Signature Mint Glow
       d2: [0.028, 0.115, 0.105],
-      logo: 'assets/logo-cyan.png'
+      logo: 'assets/logo-cyan.png?v=4'
     },
     'muse-navy': {
       mode: 0, // Executive Architectural Deep Midnight-Navy Stage (#060E1B -> #09162B + Subtle Studio Horizon Light)
@@ -23,7 +23,7 @@
       s1: [0.820, 0.955, 1.000],
       c2: [0.345, 0.855, 0.745],
       d2: [0.028, 0.095, 0.165],
-      logo: 'logo.png'
+      logo: 'logo.png?v=4'
     },
     'original-cyan': {
       mode: 3, // Exact 1:1 Original 3-Ribbon Caustic Silk-Glass (Matches User's Screenshot!)
@@ -34,7 +34,7 @@
       s1: [0.760, 0.945, 1.000],       // Caustic Specular Ice
       c2: [0.540, 0.660, 0.800],       // Chrome Third Ribbon
       d2: [0.018, 0.108, 0.198],
-      logo: 'assets/logo-cyan.png'
+      logo: 'assets/logo-cyan.png?v=4'
     },
     'muse-silk': {
       mode: 2, // Classic Cyan & Mint (Muse) Silk Wave
@@ -45,7 +45,7 @@
       s1: [0.800, 0.965, 1.000],
       c2: [0.467, 1.000, 0.722],
       d2: [0.028, 0.165, 0.135],
-      logo: 'logo.png'
+      logo: 'logo.png?v=4'
     },
     'anik-mint': {
       mode: 0, // Anik Signature Calm Obsidian Cyan-Mint Aurora
@@ -56,7 +56,7 @@
       s1: [0.820, 0.970, 1.000],
       c2: [0.396, 0.941, 0.753],
       d2: [0.026, 0.125, 0.110],
-      logo: 'assets/logo-cyan.png'
+      logo: 'assets/logo-cyan.png?v=4'
     },
     'hydrogen': {
       mode: 1, // Recovered Gemini-4-Hydrogen Studio (Floating Capsule Nav + Volumetric Clouds & Bokeh, 0% Lag!)
@@ -67,7 +67,7 @@
       s1: [0.860, 0.965, 1.000],
       c2: [0.555, 0.890, 1.000],
       d2: [0.045, 0.155, 0.255],
-      logo: 'assets/logo-cyan.png'
+      logo: 'assets/logo-cyan.png?v=4'
     },
     'emerald-gold': {
       mode: 2, // Emerald & Gold Silk Studio

@@ -207,7 +207,7 @@ section {
 .brand-mark {
   height: 26px;
   width: auto;
-  filter: drop-shadow(0 0 12px rgba(76, 201, 255, 0.55));
+  filter: drop-shadow(0 0 8px rgba(18, 178, 210, 0.28));
 }
 
 .brand-word {
@@ -3752,7 +3752,7 @@ body[data-theme="mono"] {
 }
 
 .brand-mark {
-  filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.48));
+  filter: drop-shadow(0 0 8px rgba(18, 178, 210, 0.26));
 }
 
 .sheen-card::before {
