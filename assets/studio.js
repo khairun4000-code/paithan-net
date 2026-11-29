@@ -36,6 +36,17 @@
       d2: [0.028, 0.165, 0.135],
       logo: 'logo.png'
     },
+    'anik-mint': {
+      mode: 0, // Anik Signature Calm Obsidian Cyan-Mint Aurora
+      baseTop: [0.024, 0.055, 0.092],
+      baseBot: [0.020, 0.042, 0.072],
+      c1: [0.286, 0.784, 0.996],
+      d1: [0.030, 0.125, 0.205],
+      s1: [0.820, 0.970, 1.000],
+      c2: [0.396, 0.941, 0.753],
+      d2: [0.026, 0.125, 0.110],
+      logo: 'assets/logo-cyan.png'
+    },
     'hydrogen': {
       mode: 1, // Recovered Gemini-4-Hydrogen Studio (Floating Capsule Nav + Volumetric Clouds & Bokeh, 0% Lag!)
       baseTop: [0.042, 0.092, 0.148],
@@ -116,6 +127,7 @@
     '<button type="button" class="theme-chip" data-set-theme="muse-silk"><span class="t-swatch" style="background:linear-gradient(135deg,#77ffb8,#49c8fe)"></span>Cyan &amp; Mint (Muse)</button>',
     '<button type="button" class="theme-chip" data-set-theme="muse-navy"><span class="t-swatch" style="background:linear-gradient(135deg,#0d2b45,#49c8fe)"></span>Muse Deep Navy</button>',
     '<button type="button" class="theme-chip" data-set-theme="hydrogen"><span class="t-swatch" style="background:linear-gradient(135deg,#cbeeff,#4cc9ff)"></span>Hydrogen Studio</button>',
+    '<button type="button" class="theme-chip" data-set-theme="anik-mint"><span class="t-swatch" style="background:linear-gradient(135deg,#49c8fe,#65f0c0)"></span>Anik Mint</button>',
     '<button type="button" class="theme-chip" data-set-theme="emerald-gold"><span class="t-swatch" style="background:linear-gradient(135deg,#3ddc84,#f0b347)"></span>Emerald &amp; Gold</button>',
     '<button type="button" class="theme-chip" data-set-theme="mono"><span class="t-swatch" style="background:linear-gradient(135deg,#ffffff,#64748b)"></span>Monochrome</button>',
     '<button type="button" class="theme-chip" data-set-theme="sapphire-ice"><span class="t-swatch" style="background:linear-gradient(135deg,#60a5fa,#ffffff)"></span>Sapphire &amp; Ice</button>',
@@ -129,8 +141,19 @@
       applyTheme(btn.getAttribute('data-set-theme'));
     });
   });
+  var reopenBtn = document.createElement('button');
+  reopenBtn.type = 'button';
+  reopenBtn.className = 'theme-reopen-btn';
+  reopenBtn.hidden = true;
+  reopenBtn.innerHTML = '<span class="pf-qj-dot"></span><span>Themes (8)</span>';
+  document.body.appendChild(reopenBtn);
   dock.querySelector('.theme-dock-hide').addEventListener('click', function () {
     dock.hidden = true;
+    reopenBtn.hidden = false;
+  });
+  reopenBtn.addEventListener('click', function () {
+    dock.hidden = false;
+    reopenBtn.hidden = true;
   });
 
   // =========================================================================
@@ -568,4 +591,417 @@
       note.style.color = '';
     });
   }
+
+
+  // === V13 INTERACTIVE PLAN FINDER & COMPARE MATRIX ===
+  (function initPlanFinder() {
+    var root = document.getElementById('planFinder');
+    if (!root) return;
+
+    var longInput = document.getElementById('pfLongInput');
+    var shortsInput = document.getElementById('pfShortsInput');
+    var longTicksEl = document.getElementById('pfLongTicks');
+    var shortsTicksEl = document.getElementById('pfShortsTicks');
+    var longReadout = document.getElementById('pfLongReadout');
+    var shortsReadout = document.getElementById('pfShortsReadout');
+    var longNote = document.getElementById('pfLongNote');
+    var shortsNote = document.getElementById('pfShortsNote');
+
+    var goalBtns = Array.prototype.slice.call(root.querySelectorAll('.pf-goal'));
+    var capBtns = Array.prototype.slice.call(root.querySelectorAll('.pf-cap'));
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll('.pf-mode-btn'));
+    var toggleAllBtn = document.getElementById('pfToggleAllCaps');
+    var toggleAllLbl = document.getElementById('pfToggleAllLabel');
+    var capCountEl = document.getElementById('pfCapCount');
+
+    var recCard = document.getElementById('pfRecCard');
+    var recFounder = document.getElementById('pfRecFounder');
+    var recName = document.getElementById('pfRecName');
+    var fitBadge = document.getElementById('pfFitBadge');
+    var recTagline = document.getElementById('pfRecTagline');
+    var recPrefix = document.getElementById('pfRecPrefix');
+    var recPrice = document.getElementById('pfRecPrice');
+    var recUnit = document.getElementById('pfRecUnit');
+    var recBreakdown = document.getElementById('pfRecBreakdown');
+    var recCta = document.getElementById('pfRecCta');
+    var recCtaText = document.getElementById('pfRecCtaText');
+    var recCtaChip = document.getElementById('pfRecCtaChip');
+    var usageVal = document.getElementById('pfUsageVal');
+    var dotMatrix = document.getElementById('pfDotMatrix');
+    var incList = document.getElementById('pfIncList');
+    var tierTag = document.getElementById('pfTierTag');
+    var sampleSwitch = document.getElementById('pfSampleSwitch');
+    var sampleLink = document.getElementById('pfSampleLink');
+
+    var TOTAL_TICKS = 40;
+    function buildTicks(container) {
+      var html = '';
+      for (var i = 0; i < TOTAL_TICKS; i++) html += '<span class="pf-tick"></span>';
+      container.innerHTML = html;
+      return Array.prototype.slice.call(container.children);
+    }
+    var longTicks = buildTicks(longTicksEl);
+    var shortsTicks = buildTicks(shortsTicksEl);
+
+    var dotHtml = '';
+    for (var d = 0; d < 24; d++) dotHtml += '<span class="pf-dot"></span>';
+    dotMatrix.innerHTML = dotHtml;
+    var matrixDots = Array.prototype.slice.call(dotMatrix.children);
+
+    var forcedMode = 'auto';
+
+    function paintTicks(ticks, val, maxVal) {
+      var activeCount = val <= 0 ? 0 : Math.max(1, Math.round((val / maxVal) * TOTAL_TICKS));
+      for (var i = 0; i < ticks.length; i++) {
+        ticks[i].classList.toggle('is-lit', i < activeCount);
+        ticks[i].classList.toggle('is-head', activeCount > 0 && i === activeCount - 1);
+      }
+    }
+
+    function activeSet(btns, attr) {
+      var map = {};
+      btns.forEach(function (b) {
+        if (b.classList.contains('is-selected') || b.classList.contains('is-on')) {
+          map[b.getAttribute(attr)] = true;
+        }
+      });
+      return map;
+    }
+
+    function evaluatePlan() {
+      var lv = parseInt(longInput.value, 10) || 0;
+      var sv = parseInt(shortsInput.value, 10) || 0;
+      paintTicks(longTicks, lv, 16);
+      paintTicks(shortsTicks, sv, 20);
+
+      var lPace = lv === 0 ? 'Shorts-only focus' : (lv <= 4 ? '1× weekly pace' : (lv <= 9 ? '2× weekly pace' : (lv <= 13 ? '3× weekly pace' : 'High-volume studio')));
+      longReadout.innerHTML = '<strong>' + lv + (lv === 1 ? ' video' : ' videos') + '</strong> · ' + lPace;
+      longNote.textContent = lv === 0 ? 'Focusing purely on vertical Shorts right now' : ('~' + lv + ' full-length episodes optimised or edited per month');
+
+      var sPace = sv === 0 ? 'No vertical Shorts' : (sv <= 4 ? '1× weekly Short' : (sv <= 10 ? '2–3× weekly Shorts' : 'Daily/near-daily Shorts'));
+      shortsReadout.innerHTML = '<strong>' + sv + (sv === 1 ? ' Short' : ' Shorts') + '</strong> · ' + sPace;
+      shortsNote.textContent = sv === 0 ? 'Add Shorts anytime at $25–35/Short' : (sv + ' hook-first 9:16 Shorts with styled captions & sound polish');
+
+      var goals = activeSet(goalBtns, 'data-pf-goal');
+      var caps = activeSet(capBtns, 'data-pf-cap');
+      var capTotal = Object.keys(caps).length;
+      capCountEl.textContent = String(capTotal);
+      toggleAllLbl.textContent = capTotal === capBtns.length ? 'Reset' : '+ Add all';
+
+      // Determine track: growth | editing | both
+      var wantGrowth = !!(goals.seo || goals.ctr || caps.competitor || caps.thumbnail || caps.report);
+      var wantEdit = !!(goals.retention || goals.steady || goals.shorts || caps.hooks || caps.motion);
+      var track = forcedMode;
+      if (track === 'auto') {
+        if (goals.system || (wantGrowth && wantEdit)) track = 'both';
+        else if (wantEdit && !wantGrowth) track = 'editing';
+        else track = 'growth';
+      }
+
+      var contactHref = pageKey === 'pricing' ? 'index.html#contact' : '#contact';
+      var plan = {
+        tone: 'tone-cyan',
+        founder: 'Led by Mr. Anik · YouTube Growth',
+        name: 'Growth',
+        fit: '✦ 98% Match',
+        tagline: 'The full YouTube growth system — audit, competitor research, SEO & thumbnail direction done for you.',
+        prefix: '',
+        price: '$299',
+        unit: '/month',
+        breakdown: 'Covers 10–12 SEO-optimised videos/mo + 45-min strategy call',
+        ctaText: 'Get Growth Plan',
+        ctaChip: '15-min Founder Call ↗',
+        ctaHref: 'https://calendly.com/anik-official/15min',
+        ctaExternal: true,
+        tierTag: 'Direct Founder SEO',
+        usedSlots: Math.min(22, Math.max(4, Math.round((lv / 12) * 18) + (sv > 0 ? 2 : 0))),
+        bufferSlots: 22,
+        usageLabel: Math.min(lv, 12) + ' of 12 SEO video slots' + (sv > 0 ? ' · +' + sv + ' Shorts' : ''),
+        items: [
+          ['10–12 SEO-optimised videos / month', 'Core'],
+          ['45-minute 1-on-1 strategy call with Mr. Anik', 'Founder'],
+          ['Channel audit, niche & competitor research', 'Strategy'],
+          ['Thumbnail direction & CTR packaging', 'CTR'],
+          ['Monthly performance & analytics report', 'Report']
+        ]
+      };
+
+      if (track === 'growth') {
+        if (lv >= 13) {
+          plan.tone = 'tone-chrome';
+          plan.name = 'Scale';
+          plan.fit = '✦ High-Volume Fit';
+          plan.tagline = 'A full growth partnership with Mr. Anik for high-output & established channels.';
+          plan.price = 'Custom';
+          plan.unit = 'tailored / mo';
+          plan.breakdown = 'Built for ' + lv + '+ monthly uploads + bi-weekly founder strategy calls';
+          plan.ctaText = 'Talk to Mr. Anik';
+          plan.ctaChip = 'Priority Partnership ↗';
+          plan.usedSlots = 21;
+          plan.bufferSlots = 24;
+          plan.usageLabel = lv + '+ videos/mo · Unlimited strategic headroom';
+          plan.items = [
+            ['15+ SEO-optimised videos / month', 'High Volume'],
+            ['Bi-weekly 1-on-1 strategy calls with Mr. Anik', 'Bi-Weekly'],
+            ['Full channel growth partnership & outlier tracking', 'Done-For-You'],
+            ['Thumbnail direction & packaging iteration', 'CTR'],
+            ['Priority founder support', 'VIP']
+          ];
+        } else if (lv <= 5 && !caps.competitor && !caps.report && !goals.ctr) {
+          plan.name = 'Starter';
+          plan.fit = '✦ Lean Start · 95% Fit';
+          plan.tagline = 'Essential positioning, SEO & thumbnail review for channels building momentum.';
+          plan.price = '$120';
+          plan.breakdown = 'Covers 4–5 optimised videos/mo + 15-min strategy call';
+          plan.ctaText = 'Start with Starter';
+          plan.ctaChip = 'Save · $120/mo ↗';
+          plan.usedSlots = Math.max(4, Math.round((Math.max(lv, 1) / 5) * 16));
+          plan.bufferSlots = 18;
+          plan.usageLabel = Math.min(Math.max(lv, 1), 5) + ' of 5 SEO video slots covered';
+          plan.items = [
+            ['4–5 videos optimised / month', 'Monthly'],
+            ['15-minute strategy call with Mr. Anik', 'Founder'],
+            ['Channel positioning & content audit', 'Audit'],
+            ['Keyword & SEO analysis', 'SEO'],
+            ['Thumbnail analysis & feedback', 'Packaging']
+          ];
+        }
+      } else if (track === 'editing') {
+        plan.founder = 'Led by Dilruba Akter · Video Editing';
+        plan.ctaHref = 'https://calendly.com/dilruba-official/15min';
+        plan.tierTag = 'Direct Founder Editing';
+        if (lv === 0 && sv > 0) {
+          var lowEst = sv * 25;
+          var highEst = sv * 35;
+          plan.tone = 'tone-cyan';
+          plan.name = 'Shorts Add-on Pack';
+          plan.fit = '✦ 99% Shorts Fit';
+          plan.tagline = 'Hook-first 9:16 vertical edits with styled captions, pacing & sound polish.';
+          plan.price = '$25–35';
+          plan.unit = '/Short';
+          plan.breakdown = sv + ' Shorts/mo ≈ $' + lowEst + '–$' + highEst + '/month · Fast turnaround';
+          plan.ctaText = 'Order ' + sv + ' Monthly Shorts';
+          plan.ctaChip = 'Book Dilruba ↗';
+          plan.usedSlots = Math.min(22, Math.max(4, Math.round((sv / 20) * 22)));
+          plan.bufferSlots = 24;
+          plan.usageLabel = sv + ' vertical Shorts / month · Flexible volume';
+          plan.items = [
+            [sv + ' hook-first vertical Shorts / month', '9:16'],
+            ['Styled dynamic captions included', 'Retention'],
+            ['Music & crisp sound polish', 'Audio'],
+            ['Fast founder turnaround by Dilruba Akter', 'Speed']
+          ];
+        } else if (!goals.retention && !caps.hooks && !caps.motion && lv <= 4) {
+          var shExtraB = sv > 0 ? ' + ' + sv + ' Shorts add-on' : '';
+          plan.name = 'Basic Editing';
+          plan.fit = '✦ Clean & Steady · 94% Fit';
+          plan.tagline = 'Clean, reliable episode editing and pacing for consistent weekly creators.';
+          plan.prefix = 'from';
+          plan.price = '$199';
+          plan.breakdown = '4 edited videos/mo (1 revision round)' + shExtraB;
+          plan.ctaText = 'Start with Basic';
+          plan.ctaChip = 'Book Dilruba ↗';
+          plan.usedSlots = Math.min(20, Math.round((lv / 4) * 14) + (sv > 0 ? 4 : 0));
+          plan.bufferSlots = 20;
+          plan.usageLabel = lv + ' long-form' + (sv > 0 ? ' + ' + sv + ' Shorts' : ' · 4 base slots');
+          plan.items = [
+            ['4 edited videos / month (Long-form or Shorts)', 'Monthly'],
+            ['Clean cuts, tight pacing & basic captions', 'Craft'],
+            ['1 revision round per video', 'Included'],
+            sv > 0 ? [sv + ' vertical Shorts add-on ($25–35/Short)', 'Add-on'] : ['Add vertical Shorts anytime ($25–35/Short)', 'Flexible']
+          ];
+        } else {
+          var extraPacks = lv > 4 ? ' · scaled for ' + lv + ' videos/mo' : '';
+          plan.name = 'Standard Editing';
+          plan.fit = '✦ 98% Retention Fit';
+          plan.tagline = 'Retention-first editing with hook re-cuts, motion graphics & styled captions.';
+          plan.prefix = 'from';
+          plan.price = '$395';
+          plan.breakdown = '4 retention-edited videos/mo + 2 revision rounds' + extraPacks + (sv > 0 ? ' + ' + sv + ' Shorts' : '');
+          plan.ctaText = 'Start with Standard';
+          plan.ctaChip = 'Book Dilruba ↗';
+          plan.usedSlots = Math.min(22, Math.max(8, Math.round((Math.min(lv, 8) / 8) * 16) + (sv > 0 ? 4 : 0)));
+          plan.bufferSlots = 23;
+          plan.usageLabel = lv + ' retention edits' + (sv > 0 ? ' + ' + sv + ' Shorts' : ' · Watch-time built');
+          plan.items = [
+            ['Retention-first editing & story pacing', 'Watch Time'],
+            ['First-30s hook & opening re-cuts', 'Hooks'],
+            ['Custom motion graphics & styled captions', 'Visuals'],
+            ['2 revision rounds per video', '2 Rounds'],
+            sv > 0 ? [sv + ' hook-first Shorts add-on ($25–35/Short)', '9:16 Add-on'] : ['Free 48-hour sample edit available', '$0 Test']
+          ];
+        }
+      } else {
+        // BOTH SERVICES (THE ONE-SYSTEM BUNDLE!)
+        plan.tone = 'tone-dual';
+        plan.founder = 'Mr. Anik + Dilruba Akter · Full One-System';
+        plan.ctaHref = contactHref;
+        plan.ctaExternal = false;
+        plan.tierTag = 'Dual-Founder Pipeline';
+        if (lv >= 13) {
+          plan.tone = 'tone-chrome';
+          plan.name = 'Scale + Standard System';
+          plan.fit = '✦ Flagship Studio · 99% Fit';
+          plan.tagline = 'Complete channel leadership: 15+ SEO videos, bi-weekly strategy calls & retention editing.';
+          plan.prefix = '';
+          plan.price = 'Custom';
+          plan.unit = 'full partnership';
+          plan.breakdown = 'Tailored for ' + lv + ' long-form + ' + sv + ' Shorts/mo · Both founders dedicated';
+          plan.ctaText = 'Request Custom System Quote';
+          plan.ctaChip = '24h Founder Reply →';
+          plan.usedSlots = 22;
+          plan.bufferSlots = 24;
+          plan.usageLabel = lv + ' videos + ' + sv + ' Shorts · Full studio capacity';
+        } else if (lv <= 5 && !goals.retention && !caps.motion && !caps.competitor) {
+          plan.name = 'Starter + Basic System';
+          plan.fit = '✦ Complete Entry · 96% Fit';
+          plan.tagline = 'SEO & positioning on one side, clean weekly editing on the other — one coordinated workflow.';
+          plan.prefix = 'from';
+          plan.price = '$319';
+          plan.unit = '/month';
+          plan.breakdown = 'Starter Growth ($120) + Basic Editing (from $199)' + (sv > 0 ? ' + Shorts add-on' : '');
+          plan.ctaText = 'Start Full System ($319+)';
+          plan.ctaChip = 'Both Founders →';
+          plan.usedSlots = 15;
+          plan.bufferSlots = 20;
+          plan.usageLabel = '4–5 SEO + 4 edited videos/mo' + (sv > 0 ? ' · +' + sv + ' Shorts' : '');
+        } else {
+          plan.name = 'Growth + Standard System';
+          plan.fit = '✦ 99% Match · Ultimate ROI';
+          plan.tagline = 'Our signature One-System engine: full SEO & thumbnail strategy paired with high-retention editing.';
+          plan.prefix = 'from';
+          plan.price = '$694';
+          plan.unit = '/month';
+          plan.breakdown = 'Growth ($299) + Standard Editing (from $395)' + (sv > 0 ? ' + ' + sv + ' Shorts' : '');
+          plan.ctaText = 'Launch Growth + Standard';
+          plan.ctaChip = 'One-System Call →';
+          plan.usedSlots = 19;
+          plan.bufferSlots = 24;
+          plan.usageLabel = '10–12 SEO + retention edits' + (sv > 0 ? ' · +' + sv + ' Shorts' : '');
+        }
+        plan.items = [
+          ['Mr. Anik leads SEO, niche research & thumbnail direction', 'Growth'],
+          ['Dilruba Akter leads retention cuts, hooks & motion graphics', 'Editing'],
+          ['One unified upload calendar — zero hand-off friction', '1 System'],
+          ['Direct 1-on-1 strategy calls + monthly analytics report', 'Founder-Led'],
+          sv > 0 ? [sv + ' vertical Shorts w/ styled captions ($25–35/Short)', '9:16 Engine'] : ['Free 48-hour sample edit included before kickoff', '$0 Risk']
+        ];
+      }
+
+      if (sampleSwitch && sampleSwitch.checked) {
+        plan.items = [['Free 48h Sample Edit first (1 hook re-cut + 1 Short)', '$0 Upfront']].concat(plan.items.slice(0, 4));
+      }
+
+      recCard.className = 'pf-rec-card ' + plan.tone;
+      recFounder.textContent = plan.founder;
+      recName.textContent = plan.name;
+      fitBadge.textContent = plan.fit;
+      recTagline.textContent = plan.tagline;
+      if (plan.prefix) {
+        recPrefix.hidden = false;
+        recPrefix.textContent = plan.prefix;
+      } else {
+        recPrefix.hidden = true;
+      }
+      recPrice.textContent = plan.price;
+      recUnit.textContent = plan.unit;
+      recBreakdown.textContent = plan.breakdown;
+      recCtaText.textContent = sampleSwitch && sampleSwitch.checked ? ('Claim 48h Sample · Then ' + plan.name) : plan.ctaText;
+      recCtaChip.textContent = plan.ctaChip;
+      recCta.href = sampleSwitch && sampleSwitch.checked ? contactHref : plan.ctaHref;
+      if (plan.ctaExternal && !(sampleSwitch && sampleSwitch.checked)) {
+        recCta.setAttribute('target', '_blank');
+        recCta.setAttribute('rel', 'noopener');
+      } else {
+        recCta.removeAttribute('target');
+        recCta.removeAttribute('rel');
+      }
+
+      usageVal.textContent = plan.usageLabel;
+      tierTag.textContent = plan.tierTag;
+
+      for (var m = 0; m < 24; m++) {
+        matrixDots[m].className = 'pf-dot' + (m < plan.usedSlots ? ' is-used' : (m < plan.bufferSlots ? ' is-buffer' : ''));
+      }
+
+      incList.innerHTML = plan.items.map(function (row) {
+        return '<li><span class="pf-inc-ico">✓</span><span>' + row[0] + '</span><span class="pf-inc-pill">' + row[1] + '</span></li>';
+      }).join('');
+
+      if (sampleLink) sampleLink.href = contactHref;
+    }
+
+    goalBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = !btn.classList.contains('is-selected');
+        btn.classList.toggle('is-selected', next);
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        evaluatePlan();
+      });
+    });
+
+    capBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = !btn.classList.contains('is-on');
+        btn.classList.toggle('is-on', next);
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btn.querySelector('.pf-cap-x').textContent = next ? '✕' : '+';
+        evaluatePlan();
+      });
+    });
+
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        var allOn = capBtns.every(function (b) { return b.classList.contains('is-on'); });
+        capBtns.forEach(function (b) {
+          b.classList.toggle('is-on', !allOn);
+          b.setAttribute('aria-pressed', !allOn ? 'true' : 'false');
+          b.querySelector('.pf-cap-x').textContent = !allOn ? '✕' : '+';
+        });
+        evaluatePlan();
+      });
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        forcedMode = btn.getAttribute('data-pf-mode') || 'auto';
+        modeBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        evaluatePlan();
+      });
+    });
+
+    longInput.addEventListener('input', evaluatePlan);
+    shortsInput.addEventListener('input', evaluatePlan);
+    if (sampleSwitch) sampleSwitch.addEventListener('change', evaluatePlan);
+
+    // Compare Features Expand/Collapse + Track Tabs
+    var cmpToggle = document.getElementById('pfCompareToggle');
+    var cmpToggleTxt = document.getElementById('pfCompareToggleText');
+    var cmpWrap = document.getElementById('comparePlans');
+    if (cmpToggle && cmpWrap) {
+      cmpToggle.addEventListener('click', function () {
+        var willShow = cmpWrap.hidden;
+        cmpWrap.hidden = !willShow;
+        cmpToggle.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+        if (cmpToggleTxt) {
+          cmpToggleTxt.textContent = willShow ? 'Hide detailed feature comparison ↑' : 'Compare all plan features side-by-side ↓';
+        }
+        if (typeof refreshOffsets === 'function') setTimeout(refreshOffsets, 60);
+      });
+    }
+
+    var cmpTabs = Array.prototype.slice.call(root.querySelectorAll('.hf-cmp-tab'));
+    var cmpGrowth = document.getElementById('cmpTableGrowth');
+    var cmpEditing = document.getElementById('cmpTableEditing');
+    cmpTabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var target = t.getAttribute('data-cmp-tab');
+        cmpTabs.forEach(function (x) { x.classList.toggle('is-on', x === t); });
+        if (cmpGrowth) cmpGrowth.hidden = target !== 'growth';
+        if (cmpEditing) cmpEditing.hidden = target !== 'editing';
+      });
+    });
+
+    evaluatePlan();
+  })();
 })();

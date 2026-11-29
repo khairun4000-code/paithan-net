@@ -786,6 +786,7 @@
             <div class="sec-head">
               <h2>Simple, Honest Pricing</h2>
               <p>Two services, two price lists — pick growth, editing, or both. No hidden fees, cancel anytime.</p>
+              <a class="pf-quick-jump" href="#planFinder"><span class="pf-qj-dot"></span>Not sure which tier fits? Find your plan in 20 seconds ↓</a>
             </div>
 
             <div class="hf-segmented" data-segmented="pricing" role="tablist" aria-label="Pricing service selector">
@@ -1009,7 +1010,424 @@
               </div>
             </div>
           </div>
-        </div>
+
+          <!-- ============ HIGGSFIELD-INSPIRED INTERACTIVE PLAN FINDER ============ -->
+          <div class="pf-stage" id="planFinder">
+            <div class="pf-head">
+              <div>
+                <div class="pf-eyebrow">
+                  <span class="pf-eyebrow-dot"></span>
+                  <span>Interactive Channel Plan Finder</span>
+                </div>
+                <h2 class="pf-title">Find the best plan for you</h2>
+                <p class="pf-sub">Choose what you want to achieve and how much you publish — see the exact founder-led plan built for your channel.</p>
+              </div>
+              <div class="pf-head-note">
+                <span class="pf-live-dot"></span>
+                <span>Instant match · Honest monthly pricing · Cancel anytime</span>
+              </div>
+            </div>
+
+            <div class="pf-console sheen-card">
+              <!-- LEFT COLUMN: 3-STEP INTERACTIVE CONFIGURATOR -->
+              <div class="pf-steps">
+                <!-- STEP 1 -->
+                <div class="pf-step">
+                  <div class="pf-step-rail" aria-hidden="true">
+                    <span class="pf-step-num">1</span>
+                    <span class="pf-step-line"></span>
+                  </div>
+                  <div class="pf-step-body">
+                    <div class="pf-step-top">
+                      <h3>What are you here to achieve?</h3>
+                      <span class="pf-hint">Multiple options can be selected</span>
+                    </div>
+
+                    <div class="pf-goals-grid" role="group" aria-label="Channel goals">
+                      <button type="button" class="pf-goal is-selected" data-pf-goal="seo" aria-pressed="true">
+                        <span class="pf-goal-top">
+                          <span class="pf-check" aria-hidden="true">✓</span>
+                          <span class="pf-goal-tag">SEO</span>
+                        </span>
+                        <span class="pf-goal-title">Search &amp; Suggested Growth</span>
+                        <span class="pf-goal-desc">Rank higher with keywords, titles &amp; metadata</span>
+                      </button>
+
+                      <button type="button" class="pf-goal" data-pf-goal="retention" aria-pressed="false">
+                        <span class="pf-goal-top">
+                          <span class="pf-check" aria-hidden="true">✓</span>
+                          <span class="pf-goal-tag">Watch Time</span>
+                        </span>
+                        <span class="pf-goal-title">High-Retention Editing</span>
+                        <span class="pf-goal-desc">Hook re-cuts, pacing, B-roll &amp; motion graphics</span>
+                      </button>
+
+                      <button type="button" class="pf-goal" data-pf-goal="shorts" aria-pressed="false">
+                        <span class="pf-goal-top">
+                          <span class="pf-check" aria-hidden="true">✓</span>
+                          <span class="pf-goal-tag">9:16 Viral</span>
+                        </span>
+                        <span class="pf-goal-title">YouTube Shorts Engine</span>
+                        <span class="pf-goal-desc">Hook-first vertical edits &amp; styled captions</span>
+                      </button>
+
+                      <button type="button" class="pf-goal" data-pf-goal="ctr" aria-pressed="false">
+                        <span class="pf-goal-top">
+                          <span class="pf-check" aria-hidden="true">✓</span>
+                          <span class="pf-goal-tag">CTR</span>
+                        </span>
+                        <span class="pf-goal-title">Higher Click-Through Rate</span>
+                        <span class="pf-goal-desc">Thumbnail direction, positioning &amp; packaging</span>
+                      </button>
+
+                      <button type="button" class="pf-goal" data-pf-goal="steady" aria-pressed="false">
+                        <span class="pf-goal-top">
+                          <span class="pf-check" aria-hidden="true">✓</span>
+                          <span class="pf-goal-tag">Consistency</span>
+                        </span>
+                        <span class="pf-goal-title">Steady Weekly Uploads</span>
+                        <span class="pf-goal-desc">Clean, reliable episode editing every week</span>
+                      </button>
+
+                      <button type="button" class="pf-goal" data-pf-goal="system" aria-pressed="false">
+                        <span class="pf-goal-top">
+                          <span class="pf-check" aria-hidden="true">✓</span>
+                          <span class="pf-goal-tag">Both Founders</span>
+                        </span>
+                        <span class="pf-goal-title">Full One-System Scale</span>
+                        <span class="pf-goal-desc">Mr. Anik + Dilruba Akter running one pipeline</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="pf-step">
+                  <div class="pf-step-rail" aria-hidden="true">
+                    <span class="pf-step-num">2</span>
+                    <span class="pf-step-line"></span>
+                  </div>
+                  <div class="pf-step-body">
+                    <div class="pf-step-top">
+                      <h3>How much content per month?</h3>
+                      <span class="pf-hint">Drag or tap anywhere on the tick bars</span>
+                    </div>
+
+                    <!-- RULER A: LONG-FORM -->
+                    <div class="pf-ruler-card">
+                      <div class="pf-ruler-head">
+                        <span class="pf-ruler-label">Long-form videos / month</span>
+                        <span class="pf-ruler-readout" id="pfLongReadout"><strong>8 videos</strong> · 2× weekly pace</span>
+                      </div>
+                      <div class="pf-ruler-track" id="pfLongTrack">
+                        <div class="pf-ticks" id="pfLongTicks" aria-hidden="true"></div>
+                        <input type="range" class="pf-range-input" id="pfLongInput" min="0" max="16" step="1" value="8" aria-label="Long-form videos per month" />
+                      </div>
+                      <div class="pf-ruler-foot">
+                        <span class="pf-mini-badge">16:9 Episodes</span>
+                        <span id="pfLongNote">8 full episodes optimised or edited per month</span>
+                      </div>
+                    </div>
+
+                    <!-- RULER B: SHORTS -->
+                    <div class="pf-ruler-card">
+                      <div class="pf-ruler-head">
+                        <span class="pf-ruler-label">Vertical Shorts / month</span>
+                        <span class="pf-ruler-readout" id="pfShortsReadout"><strong>4 Shorts</strong> · 1× weekly Short</span>
+                      </div>
+                      <div class="pf-ruler-track" id="pfShortsTrack">
+                        <div class="pf-ticks" id="pfShortsTicks" aria-hidden="true"></div>
+                        <input type="range" class="pf-range-input" id="pfShortsInput" min="0" max="20" step="1" value="4" aria-label="Vertical Shorts per month" />
+                      </div>
+                      <div class="pf-ruler-foot">
+                        <span class="pf-mini-badge is-alt">9:16 Vertical</span>
+                        <span id="pfShortsNote">4 hook-first Shorts with styled captions &amp; sound polish</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="pf-step is-last">
+                  <div class="pf-step-rail" aria-hidden="true">
+                    <span class="pf-step-num">3</span>
+                  </div>
+                  <div class="pf-step-body">
+                    <div class="pf-step-top pf-step-top-row">
+                      <div>
+                        <h3>Features &amp; capabilities</h3>
+                        <span class="pf-hint">Toggle must-have deliverables for your workflow</span>
+                      </div>
+                      <button type="button" class="pf-add-all-btn" id="pfToggleAllCaps">
+                        <span id="pfToggleAllLabel">+ Add all</span>
+                        <span class="pf-cap-count" id="pfCapCount">3</span>
+                      </button>
+                    </div>
+
+                    <div class="pf-caps-wrap" role="group" aria-label="Must-have capabilities">
+                      <button type="button" class="pf-cap is-on" data-pf-cap="competitor" aria-pressed="true">
+                        <span>Niche &amp; competitor research</span>
+                        <span class="pf-cap-x" aria-hidden="true">✕</span>
+                      </button>
+                      <button type="button" class="pf-cap is-on" data-pf-cap="thumbnail" aria-pressed="true">
+                        <span>Thumbnail direction</span>
+                        <span class="pf-cap-x" aria-hidden="true">✕</span>
+                      </button>
+                      <button type="button" class="pf-cap is-on" data-pf-cap="calls" aria-pressed="true">
+                        <span>1-on-1 founder strategy calls</span>
+                        <span class="pf-cap-x" aria-hidden="true">✕</span>
+                      </button>
+                      <button type="button" class="pf-cap" data-pf-cap="hooks" aria-pressed="false">
+                        <span>Hook &amp; opening re-cuts</span>
+                        <span class="pf-cap-x" aria-hidden="true">+</span>
+                      </button>
+                      <button type="button" class="pf-cap" data-pf-cap="motion" aria-pressed="false">
+                        <span>Motion graphics &amp; styled captions</span>
+                        <span class="pf-cap-x" aria-hidden="true">+</span>
+                      </button>
+                      <button type="button" class="pf-cap" data-pf-cap="report" aria-pressed="false">
+                        <span>Monthly performance report</span>
+                        <span class="pf-cap-x" aria-hidden="true">+</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN: LIVE STUDIO RECOMMENDATION CONSOLE -->
+              <div class="pf-rec-stage">
+                <div class="pf-rec-grid-floor" aria-hidden="true"></div>
+
+                <!-- TOP TRACK OVERRIDE PILL -->
+                <div class="pf-mode-switch" role="tablist" aria-label="Service focus">
+                  <button type="button" class="pf-mode-btn is-active" data-pf-mode="auto">Auto Match</button>
+                  <button type="button" class="pf-mode-btn" data-pf-mode="growth">Growth</button>
+                  <button type="button" class="pf-mode-btn" data-pf-mode="editing">Editing</button>
+                  <button type="button" class="pf-mode-btn" data-pf-mode="both">Full System <span class="pf-save-tag">Best ROI</span></button>
+                </div>
+
+                <!-- ILLUMINATED RECOMMENDED PLAN CARD -->
+                <div class="pf-rec-card tone-cyan" id="pfRecCard">
+                  <div class="pf-rec-card-top">
+                    <div>
+                      <div class="pf-rec-kicker" id="pfRecFounder">Led by Mr. Anik · YouTube Growth</div>
+                      <div class="pf-rec-name" id="pfRecName">Growth</div>
+                    </div>
+                    <span class="pf-fit-pill" id="pfFitBadge">✦ 98% Match</span>
+                  </div>
+
+                  <p class="pf-rec-tagline" id="pfRecTagline">The full YouTube growth system — audit, competitor research, SEO &amp; thumbnail direction done for you.</p>
+
+                  <div class="pf-rec-price-wrap">
+                    <span class="pf-rec-prefix" id="pfRecPrefix" hidden>from</span>
+                    <span class="pf-rec-price" id="pfRecPrice">$299</span>
+                    <span class="pf-rec-unit" id="pfRecUnit">/month</span>
+                  </div>
+                  <div class="pf-rec-breakdown" id="pfRecBreakdown">Covers 10–12 SEO-optimised videos/mo + 45-min strategy call</div>
+
+                  <a class="pf-rec-cta" id="pfRecCta" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">
+                    <span id="pfRecCtaText">Get Growth Plan</span>
+                    <span class="pf-rec-cta-chip" id="pfRecCtaChip">15-min Founder Call ↗</span>
+                  </a>
+                </div>
+
+                <!-- HIGGSFIELD-STYLE 2x12 DOT-MATRIX CAPACITY METER -->
+                <div class="pf-usage-panel">
+                  <div class="pf-usage-meta">
+                    <span class="pf-usage-lbl">Expected monthly coverage</span>
+                    <strong class="pf-usage-val" id="pfUsageVal">8 of 12 video slots · +4 Shorts</strong>
+                  </div>
+                  <div class="pf-dot-matrix" id="pfDotMatrix" aria-hidden="true"></div>
+                </div>
+
+                <!-- INCLUDED DELIVERABLES IN RECOMMENDED PLAN -->
+                <div class="pf-inc-panel">
+                  <div class="pf-inc-head">
+                    <span>Included in recommended setup</span>
+                    <span class="pf-inc-tier-tag" id="pfTierTag">Direct Founder Execution</span>
+                  </div>
+                  <ul class="pf-inc-list" id="pfIncList"></ul>
+                </div>
+
+                <!-- BOTTOM FLOOR SWITCH: FREE 48H SAMPLE EDIT -->
+                <div class="pf-sample-bar">
+                  <label class="pf-switch-wrap" for="pfSampleSwitch">
+                    <input type="checkbox" id="pfSampleSwitch" />
+                    <span class="pf-switch-ui" aria-hidden="true"></span>
+                    <span class="pf-switch-text">
+                      <strong>Start with Free 48h Sample Edit</strong>
+                      <small>1 hook re-cut + 1 styled Short — $0 upfront</small>
+                    </span>
+                  </label>
+                  <a class="pf-sample-link" id="pfSampleLink" href="#contact">Claim Free Sample →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ COMPARE FEATURES MATRIX (HIGGSFIELD STYLE) ============ -->
+            <div class="pf-compare-toggle-row">
+              <button type="button" class="pf-compare-toggle-btn" id="pfCompareToggle" aria-expanded="false">
+                <span id="pfCompareToggleText">Compare all plan features side-by-side ↓</span>
+              </button>
+            </div>
+
+            <div class="hf-compare-wrap" id="comparePlans" hidden>
+              <div class="hf-compare-top">
+                <div>
+                  <h3 class="hf-compare-title">Compare features</h3>
+                  <p class="hf-compare-sub">See in detail which monthly package suits your channel best.</p>
+                </div>
+                <div class="hf-cmp-tabs" role="tablist" aria-label="Comparison track">
+                  <button type="button" class="hf-cmp-tab is-on" data-cmp-tab="growth">YouTube Growth</button>
+                  <button type="button" class="hf-cmp-tab" data-cmp-tab="editing">Video Editing</button>
+                </div>
+              </div>
+
+              <!-- GROWTH COMPARISON TABLE -->
+              <div class="hf-cmp-box sheen-card" id="cmpTableGrowth">
+                <div class="hf-cmp-grid hf-cmp-header">
+                  <div class="hf-cmp-lead-cell">
+                    <span class="hf-cmp-badge-pill">Led by Mr. Anik · Direct Founder SEO</span>
+                    <span class="hf-cmp-lead-note">No junior account managers. Cancel anytime.</span>
+                  </div>
+                  <div class="hf-cmp-plan-col">
+                    <div class="hf-cmp-plan-name">Starter</div>
+                    <div class="hf-cmp-plan-price">$120<span>/mo</span></div>
+                    <div class="hf-cmp-plan-sub">Billed monthly</div>
+                    <a class="hf-cmp-btn" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">Get Starter</a>
+                  </div>
+                  <div class="hf-cmp-plan-col is-best">
+                    <div class="hf-cmp-plan-name">Growth <span class="hf-best-chip">✦ BEST VALUE</span></div>
+                    <div class="hf-cmp-plan-price">$299<span>/mo</span></div>
+                    <div class="hf-cmp-plan-sub">Full growth system</div>
+                    <a class="hf-cmp-btn is-accent" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">Get Growth</a>
+                  </div>
+                  <div class="hf-cmp-plan-col">
+                    <div class="hf-cmp-plan-name">Scale</div>
+                    <div class="hf-cmp-plan-price">Custom</div>
+                    <div class="hf-cmp-plan-sub">Established channels</div>
+                    <a class="hf-cmp-btn" href="https://calendly.com/anik-official/15min" target="_blank" rel="noopener">Talk to Mr. Anik</a>
+                  </div>
+                </div>
+
+                <div class="hf-cmp-cat">Volume &amp; Strategy</div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">SEO-Optimised Videos / Month</div>
+                  <div>4–5 videos</div>
+                  <div class="is-hi">10–12 videos</div>
+                  <div>15+ videos</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">1-on-1 Founder Strategy Calls</div>
+                  <div>15-min monthly call</div>
+                  <div class="is-hi">45-min strategy call</div>
+                  <div>Bi-weekly strategy calls</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Channel Audit &amp; Positioning</div>
+                  <div><span class="cmp-yes">✓</span> Positioning review</div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Full audit &amp; roadmap</div>
+                  <div><span class="cmp-yes">✓</span> Ongoing full-channel leadership</div>
+                </div>
+
+                <div class="hf-cmp-cat">Discovery, Packaging &amp; Reporting</div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Keyword, Title &amp; Metadata SEO</div>
+                  <div><span class="cmp-yes">✓</span> SEO analysis</div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Done-for-you optimisation</div>
+                  <div><span class="cmp-yes">✓</span> Done-for-you + upload management</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Niche &amp; Competitor Deep Research</div>
+                  <div><span class="cmp-no">✕</span></div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Included monthly</div>
+                  <div><span class="cmp-yes">✓</span> Continuous outlier tracking</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Thumbnail Direction &amp; CTR Packaging</div>
+                  <div>Thumbnail analysis</div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Full thumbnail direction</div>
+                  <div><span class="cmp-yes">✓</span> Full direction + A/B iteration</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Monthly Analytics &amp; Growth Report</div>
+                  <div><span class="cmp-no">✕</span></div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Monthly breakdown</div>
+                  <div><span class="cmp-yes">✓</span> Priority support + custom tracking</div>
+                </div>
+              </div>
+
+              <!-- EDITING COMPARISON TABLE -->
+              <div class="hf-cmp-box sheen-card" id="cmpTableEditing" hidden>
+                <div class="hf-cmp-grid hf-cmp-header">
+                  <div class="hf-cmp-lead-cell">
+                    <span class="hf-cmp-badge-pill">Led by Dilruba Akter · Retention Editing</span>
+                    <span class="hf-cmp-lead-note">Free 48-hour sample edit available before committing.</span>
+                  </div>
+                  <div class="hf-cmp-plan-col">
+                    <div class="hf-cmp-plan-name">Basic</div>
+                    <div class="hf-cmp-plan-price"><small>from</small> $199<span>/mo</span></div>
+                    <div class="hf-cmp-plan-sub">Steady uploaders</div>
+                    <a class="hf-cmp-btn" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Get Basic</a>
+                  </div>
+                  <div class="hf-cmp-plan-col is-best">
+                    <div class="hf-cmp-plan-name">Standard <span class="hf-best-chip">✦ MOST POPULAR</span></div>
+                    <div class="hf-cmp-plan-price"><small>from</small> $395<span>/mo</span></div>
+                    <div class="hf-cmp-plan-sub">Retention-first craft</div>
+                    <a class="hf-cmp-btn is-accent" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Get Standard</a>
+                  </div>
+                  <div class="hf-cmp-plan-col">
+                    <div class="hf-cmp-plan-name">Shorts Add-on</div>
+                    <div class="hf-cmp-plan-price">$25–35<span>/Short</span></div>
+                    <div class="hf-cmp-plan-sub">Standalone or add-on</div>
+                    <a class="hf-cmp-btn" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Add Shorts</a>
+                  </div>
+                </div>
+
+                <div class="hf-cmp-cat">Output &amp; Revisions</div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Edited Videos Included</div>
+                  <div>4 videos / month</div>
+                  <div class="is-hi">4 retention-edited videos / mo</div>
+                  <div>Per-Short flexible volume</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Revision Rounds</div>
+                  <div>1 round per video</div>
+                  <div class="is-hi">2 rounds per video</div>
+                  <div>Fast turnaround polish</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Supported Formats</div>
+                  <div>Long-form or Shorts</div>
+                  <div class="is-hi">16:9 Long-form + hook re-cuts</div>
+                  <div>9:16 Vertical Shorts / Reels</div>
+                </div>
+
+                <div class="hf-cmp-cat">Retention Craft &amp; Visual Polish</div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">First-30s Hook &amp; Opening Re-cut</div>
+                  <div><span class="cmp-no">✕</span></div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Included on every episode</div>
+                  <div><span class="cmp-yes">✓</span> Hook-first vertical cut</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Custom Motion Graphics &amp; Visual Cues</div>
+                  <div>Clean cuts &amp; pacing</div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Full motion graphics</div>
+                  <div>Dynamic zoom &amp; visual punch</div>
+                </div>
+                <div class="hf-cmp-grid hf-cmp-row">
+                  <div class="hf-cmp-feat">Captions &amp; Sound Design</div>
+                  <div>Basic captions</div>
+                  <div class="is-hi"><span class="cmp-yes">✓</span> Styled captions + sound polish</div>
+                  <div><span class="cmp-yes">✓</span> Styled captions + music polish</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+</div>
       </section>
 
       <div class="hairline-sep" aria-hidden="true"></div>
