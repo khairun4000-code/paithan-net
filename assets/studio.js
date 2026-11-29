@@ -176,7 +176,7 @@
     var gl = canvas.getContext('webgl', { antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'high-performance' });
     if (gl) {
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var stageMap = { home: 0.0, editing: 0.34, pricing: 0.68 };
+      var stageMap = { home: 0.0, editing: 0.34, results: 0.48, pricing: 0.68 };
       var baseStage = stageMap[pageKey] !== undefined ? stageMap[pageKey] : 0.0;
 
       var vsSource = 'attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
@@ -514,6 +514,22 @@
     });
   }
 
+  // Helper to sync Side-by-Side Plan Breakdown tabs
+  function setBreakdownTrack(trackKey) {
+    var cmpTabs = document.querySelectorAll('.hf-cmp-tab');
+    if (!cmpTabs.length) return;
+    var resolved = trackKey === 'all' ? 'both' : trackKey;
+    cmpTabs.forEach(function (t) {
+      t.classList.toggle('is-on', t.getAttribute('data-cmp-tab') === resolved);
+    });
+    var g = document.getElementById('cmpTableGrowth');
+    var e = document.getElementById('cmpTableEditing');
+    var b = document.getElementById('cmpTableBoth');
+    if (g) g.hidden = resolved !== 'growth';
+    if (e) e.hidden = resolved !== 'editing';
+    if (b) b.hidden = resolved !== 'both';
+  }
+
   // Sliding Segmented Switchers
   document.querySelectorAll('[data-segmented]').forEach(function (seg) {
     var pill = seg.querySelector('.hf-seg-pill');
@@ -533,10 +549,12 @@
         tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
         movePill(tab);
         if (mode === 'pricing') {
+          var activeSuite = target === 'all' ? 'both' : target;
           document.querySelectorAll('.hf-suite').forEach(function (s) {
             var name = s.getAttribute('data-suite');
-            s.hidden = !(target === 'all' || target === name);
+            s.hidden = name !== activeSuite;
           });
+          setBreakdownTrack(activeSuite);
         } else if (mode === 'videos') {
           document.querySelectorAll('[data-vid-cat]').forEach(function (v) {
             var cat = v.getAttribute('data-vid-cat');
@@ -545,6 +563,11 @@
           document.querySelectorAll('[data-vid-section]').forEach(function (sec) {
             var sCat = sec.getAttribute('data-vid-section');
             sec.hidden = sCat === 'longform_group' ? (target === 'shorts') : !(target === 'all' || target === sCat);
+          });
+        } else if (mode === 'results') {
+          document.querySelectorAll('[data-result-service]').forEach(function (card) {
+            var sv = card.getAttribute('data-result-service') || '';
+            card.hidden = !(target === 'all' || sv.indexOf(target) !== -1);
           });
         }
         if (refreshOffsets) setTimeout(refreshOffsets, 50);
@@ -582,7 +605,7 @@
         } else if (mp4) {
           modalStage.innerHTML = '<video src="' + mp4 + '" controls autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>';
         } else {
-          modalStage.innerHTML = '<div style="max-width:440px"><div class="studio-pill" style="margin-bottom:14px"><span class="studio-pill-dot"></span><span>Video Slot Ready</span></div><h3 style="font-size:24px">' + title + '</h3><p style="color:#9eabbc;margin:10px 0 22px;font-size:15px">Book Dilruba for a custom 48-hour Free Sample Edit.</p><a class="btn btn-cyan" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Book Dilruba</a></div>';
+          modalStage.innerHTML = '<div style="max-width:440px"><div class="studio-pill" style="margin-bottom:14px"><span class="studio-pill-dot"></span><span>Video Slot Ready</span></div><h3 style="font-size:24px">' + title + '</h3><p style="color:#9eabbc;margin:10px 0 22px;font-size:15px">Schedule a custom 48-hour Free Sample Edit with Dilruba Akter.</p><a class="btn btn-cyan" href="https://calendly.com/dilruba-official/15min" target="_blank" rel="noopener">Booking Dilruba</a></div>';
         }
       });
     });
@@ -618,518 +641,13 @@
     });
   }
 
-
-
-
-  // === V14 ORIGINAL PAITHAN PLAN MATCHER & 4-WEEK YOUTUBE VISUALIZER ===
-  (function initPaithanMatcher() {
-    var root = document.getElementById('planFinder');
-    if (!root) return;
-
-    var presetBtns = Array.prototype.slice.call(root.querySelectorAll('.pm-preset'));
-    var focusBtns = Array.prototype.slice.call(root.querySelectorAll('.pm-focus-card'));
-    var tagBtns = Array.prototype.slice.call(root.querySelectorAll('.pm-tag'));
-    var trackBtns = Array.prototype.slice.call(root.querySelectorAll('.pm-track-btn'));
-    var toggleExtrasBtn = document.getElementById('pmToggleExtras');
-
-    var longRange = document.getElementById('pmLongRange');
-    var shortsRange = document.getElementById('pmShortsRange');
-    var longFill = document.getElementById('pmLongFill');
-    var shortsFill = document.getElementById('pmShortsFill');
-    var longBadge = document.getElementById('pmLongBadge');
-    var shortsBadge = document.getElementById('pmShortsBadge');
-    var longSteppers = Array.prototype.slice.call(root.querySelectorAll('[data-pm-stepper="long"] button'));
-    var shortsSteppers = Array.prototype.slice.call(root.querySelectorAll('[data-pm-stepper="shorts"] button'));
-
-    var heroPlate = document.getElementById('pmHeroPlate');
-    var avatarsEl = document.getElementById('pmAvatars');
-    var founderRole = document.getElementById('pmFounderRole');
-    var matchBadge = document.getElementById('pmMatchBadge');
-    var planTitle = document.getElementById('pmPlanTitle');
-    var planDesc = document.getElementById('pmPlanDesc');
-    var pricePre = document.getElementById('pmPricePre');
-    var priceNum = document.getElementById('pmPriceNum');
-    var pricePer = document.getElementById('pmPricePer');
-    var priceNote = document.getElementById('pmPriceNote');
-    var primaryCta = document.getElementById('pmPrimaryCta');
-    var ctaLabel = document.getElementById('pmCtaLabel');
-    var ctaSub = document.getElementById('pmCtaSub');
-
-    var calSummary = document.getElementById('pmCalSummary');
-    var weeksGrid = document.getElementById('pmWeeksGrid');
-    var delivList = document.getElementById('pmDelivList');
-    var guaranteeTag = document.getElementById('pmGuaranteeTag');
-    var sampleCheck = document.getElementById('pmSampleCheck');
-
-    var forcedTrack = 'auto';
-
-    function setFocusState(map) {
-      focusBtns.forEach(function (b) {
-        var k = b.getAttribute('data-pm-focus');
-        var on = !!map[k];
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        var st = b.querySelector('.pm-focus-state');
-        if (st) st.textContent = on ? 'Active' : 'Select';
-      });
-    }
-
-    function setTagState(map) {
-      tagBtns.forEach(function (b) {
-        var k = b.getAttribute('data-pm-tag');
-        var on = !!map[k];
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-
-    function syncSteppers(btns, val) {
-      btns.forEach(function (b) {
-        b.classList.toggle('is-on', parseInt(b.getAttribute('data-val'), 10) === val);
-      });
-    }
-
-    function renderWeeks(lv, sv) {
-      var html = '';
-      for (var w = 0; w < 4; w++) {
-        var vidCount = Math.floor(lv / 4) + (w < (lv % 4) ? 1 : 0);
-        var shCount = Math.floor(sv / 4) + (w < (sv % 4) ? 1 : 0);
-        var slots = '';
-        for (var e = 0; e < Math.min(vidCount, 5); e++) slots += '<span class="pm-slot-ep"></span>';
-        for (var s = 0; s < Math.min(shCount, 6); s++) slots += '<span class="pm-slot-sh"></span>';
-        if (!slots) slots = '<span class="pm-slot-idle">No upload</span>';
-        html += '<div class="pm-week-col"><span class="pm-week-lbl">Week ' + (w + 1) + '</span><div class="pm-week-slots">' + slots + '</div></div>';
-      }
-      weeksGrid.innerHTML = html;
-      var wVid = (lv / 4).toFixed(lv % 4 === 0 ? 0 : 1);
-      var wSh = (sv / 4).toFixed(sv % 4 === 0 ? 0 : 1);
-      if (lv > 0 && sv > 0) calSummary.textContent = '~' + wVid + ' video' + (wVid === '1' ? '' : 's') + ' + ' + wSh + ' Short' + (wSh === '1' ? '' : 's') + ' / wk';
-      else if (lv > 0) calSummary.textContent = '~' + wVid + ' video' + (wVid === '1' ? '' : 's') + ' / week';
-      else if (sv > 0) calSummary.textContent = '~' + wSh + ' Short' + (wSh === '1' ? '' : 's') + ' / week';
-      else calSummary.textContent = 'Select monthly video count';
-    }
-
-    function computeMatch() {
-      var lv = parseInt(longRange.value, 10) || 0;
-      var sv = parseInt(shortsRange.value, 10) || 0;
-      longFill.style.width = Math.min(100, Math.round((lv / 16) * 100)) + '%';
-      shortsFill.style.width = Math.min(100, Math.round((sv / 20) * 100)) + '%';
-      longBadge.innerHTML = '<strong>' + lv + (lv === 1 ? ' video' : ' videos') + '</strong> / month';
-      shortsBadge.innerHTML = '<strong>' + sv + (sv === 1 ? ' Short' : ' Shorts') + '</strong> / month';
-      syncSteppers(longSteppers, lv);
-      syncSteppers(shortsSteppers, sv);
-      renderWeeks(lv, sv);
-
-      var fMap = {}, tMap = {}, tCount = 0;
-      focusBtns.forEach(function (b) { if (b.classList.contains('is-on')) fMap[b.getAttribute('data-pm-focus')] = true; });
-      tagBtns.forEach(function (b) {
-        if (b.classList.contains('is-on')) {
-          tMap[b.getAttribute('data-pm-tag')] = true;
-          tCount++;
-        }
-      });
-      if (toggleExtrasBtn) toggleExtrasBtn.textContent = tCount === tagBtns.length ? 'Clear all' : 'Select all 6';
-
-      var hasGrowthFocus = !!(fMap.seo || tMap.competitor || tMap.thumb_dir || tMap.report || tMap.biweekly);
-      var hasEditFocus = !!(fMap.basic_edit || fMap.pro_edit || fMap.shorts || tMap.hooks || tMap.motion);
-
-      var track = forcedTrack;
-      if (track === 'auto') {
-        if (hasGrowthFocus && hasEditFocus) track = 'both';
-        else if (hasEditFocus && !hasGrowthFocus) track = 'editing';
-        else track = 'growth';
-      }
-
-      // Determine Growth Tier (Starter $120 vs Growth $299 vs Scale Custom)
-      var proGrowthRequested = !!(tMap.competitor || tMap.thumb_dir || tMap.report);
-      var growthTier = 'growth';
-      if (lv >= 14 || tMap.biweekly) growthTier = 'scale';
-      else if (lv <= 5 && !proGrowthRequested) growthTier = 'starter';
-      else growthTier = 'growth';
-
-      // Determine Editing Tier (Basic $199 vs Standard $395 vs Shorts Add-on $25-35)
-      var proEditRequested = !!(fMap.pro_edit || tMap.hooks || tMap.motion);
-      var editTier = 'basic';
-      if (lv === 0 && (sv > 0 || fMap.shorts) && !fMap.basic_edit && !fMap.pro_edit) editTier = 'shorts';
-      else if (proEditRequested) editTier = 'standard';
-      else editTier = 'basic';
-
-      var contactHref = pageKey === 'pricing' ? 'index.html#contact' : '#contact';
-      var cfg = {
-        tone: 'tone-cyan',
-        avatars: '<img src="assets/anik.webp" alt="Mr. Anik" class="pm-av" />',
-        founder: 'Direct Founder Execution · Mr. Anik',
-        badge: '✦ Recommended Fit',
-        title: 'Growth Plan',
-        desc: 'Full channel audit, niche research, SEO & thumbnail direction done for you.',
-        pre: '',
-        price: '$299',
-        per: '/month',
-        note: '10–12 SEO-optimised videos/mo + 45-min founder call',
-        ctaLbl: 'Book 15-Min Call with Mr. Anik',
-        ctaSub: 'Start Growth ↗',
-        ctaHref: 'https://calendly.com/anik-official/15min',
-        external: true,
-        guarantee: 'Direct with Mr. Anik',
-        items: []
-      };
-
-      if (track === 'growth') {
-        if (growthTier === 'starter') {
-          cfg.badge = '✦ Best Budget Start';
-          cfg.title = 'Starter Plan';
-          cfg.desc = 'Positioning review, content audit, SEO & thumbnail analysis for channels getting serious.';
-          cfg.price = '$120';
-          cfg.per = '/month';
-          cfg.note = '4–5 videos optimised/month + 15-minute strategy call';
-          cfg.ctaLbl = 'Start with Starter ($120/mo)';
-          cfg.ctaSub = 'Book Mr. Anik ↗';
-          cfg.items = [
-            ['4–5 videos optimised / month', 'Monthly'],
-            ['15-minute strategy call with Mr. Anik', '1-on-1'],
-            ['Channel positioning & content audit', 'Audit'],
-            ['SEO & thumbnail analysis', 'Discovery']
-          ];
-        } else if (growthTier === 'scale') {
-          cfg.tone = 'tone-chrome';
-          cfg.badge = '✦ High-Volume Fit';
-          cfg.title = 'Scale Plan';
-          cfg.desc = 'A full growth partnership with bi-weekly strategy calls for established channels.';
-          cfg.price = 'Custom';
-          cfg.per = 'tailored / mo';
-          cfg.note = '15+ videos optimised/month + bi-weekly strategy calls';
-          cfg.ctaLbl = 'Talk Directly to Mr. Anik';
-          cfg.ctaSub = 'Scale Call ↗';
-          cfg.items = [
-            ['15+ videos optimised / month', 'High Volume'],
-            ['Bi-weekly 1-on-1 strategy calls', 'Bi-Weekly'],
-            ['Full growth partnership & outlier tracking', 'Done-For-You'],
-            ['Priority founder support', 'Priority']
-          ];
-        } else {
-          cfg.badge = '✦ Full Growth Fit';
-          cfg.title = 'Growth Plan';
-          cfg.desc = 'The full YouTube growth system — audit, competitor research, SEO & thumbnail direction.';
-          cfg.price = '$299';
-          cfg.per = '/month';
-          cfg.note = '10–12 SEO-optimised videos/month + 45-min strategy call';
-          cfg.ctaLbl = 'Start with Growth ($299/mo)';
-          cfg.ctaSub = 'Book Mr. Anik ↗';
-          cfg.items = [
-            ['10–12 SEO-optimised videos / month', 'Monthly'],
-            ['45-minute strategy call with Mr. Anik', '1-on-1'],
-            ['Channel audit, niche & competitor research', 'Strategy'],
-            ['Thumbnail direction & CTR packaging', 'CTR'],
-            ['Monthly performance report', 'Report']
-          ];
-        }
-      } else if (track === 'editing') {
-        cfg.avatars = '<img src="assets/dilruba.webp" alt="Dilruba Akter" class="pm-av" />';
-        cfg.founder = 'Direct Founder Editing · Dilruba Akter';
-        cfg.ctaHref = 'https://calendly.com/dilruba-official/15min';
-        cfg.guarantee = 'Direct with Dilruba';
-
-        if (editTier === 'shorts') {
-          var sCount = Math.max(sv, 4);
-          cfg.badge = '✦ Vertical Shorts Fit';
-          cfg.title = 'Shorts Add-on';
-          cfg.desc = 'Hook-first 9:16 vertical edits with styled captions, pacing & sound polish.';
-          cfg.price = '$25–35';
-          cfg.per = '/Short';
-          cfg.note = sCount + ' Shorts/mo ≈ $' + (sCount * 25) + '–$' + (sCount * 35) + '/month · Fast turnaround';
-          cfg.ctaLbl = 'Order Shorts with Dilruba';
-          cfg.ctaSub = 'Fast Turnaround ↗';
-          cfg.items = [
-            ['Hook-first 9:16 vertical edits (' + sCount + '/mo)', 'Vertical'],
-            ['Styled captions included', 'Retention'],
-            ['Music & crisp sound polish', 'Audio'],
-            ['Fast turnaround directly from Dilruba', 'Founder']
-          ];
-        } else if (editTier === 'basic') {
-          cfg.badge = '✦ Clean & Affordable Fit';
-          cfg.title = 'Basic Editing';
-          cfg.desc = 'Clean, professional video editing, smooth pacing & basic captions for steady uploaders.';
-          cfg.pre = 'from';
-          cfg.price = '$199';
-          cfg.per = '/month';
-          cfg.note = '4 edited videos/month · 1 revision round' + (sv > 0 ? ' + ' + sv + ' Shorts add-on' : '');
-          cfg.ctaLbl = 'Start with Basic ($199/mo)';
-          cfg.ctaSub = 'Book Dilruba ↗';
-          cfg.items = [
-            ['4 edited videos / month (Long-form or Shorts)', 'Monthly'],
-            ['Clean cuts & smooth pacing', 'Craft'],
-            ['Basic captions included', 'Captions'],
-            ['1 revision round per video', 'Included'],
-            sv > 0 ? [sv + ' vertical Shorts add-on ($25–35/Short)', 'Add-on'] : ['Free 48-hour sample edit available', '$0 Test']
-          ];
-        } else {
-          cfg.badge = '✦ Maximum Watch-Time Fit';
-          cfg.title = 'Standard Editing';
-          cfg.desc = 'Retention-first editing with opening hook re-cuts, motion graphics & styled captions.';
-          cfg.pre = 'from';
-          cfg.price = '$395';
-          cfg.per = '/month';
-          cfg.note = '4 retention-edited videos/mo · 2 revision rounds' + (lv > 4 ? ' (scaled to ' + lv + ' videos)' : '') + (sv > 0 ? ' + ' + sv + ' Shorts' : '');
-          cfg.ctaLbl = 'Start with Standard ($395/mo)';
-          cfg.ctaSub = 'Book Dilruba ↗';
-          cfg.items = [
-            ['4 retention-edited videos / month', 'Watch Time'],
-            ['First-30s hook & opening re-cuts', 'Hooks'],
-            ['Custom motion graphics & styled captions', 'Visuals'],
-            ['2 revision rounds per video', '2 Rounds'],
-            sv > 0 ? [sv + ' vertical Shorts add-on ($25–35/Short)', '9:16'] : ['Free 48-hour sample edit available', '$0 Test']
-          ];
-        }
-      } else {
-        cfg.tone = 'tone-dual';
-        cfg.avatars = '<img src="assets/anik.webp" alt="Mr. Anik" class="pm-av" /><img src="assets/dilruba.webp" alt="Dilruba Akter" class="pm-av" />';
-        cfg.founder = 'Both Founders · Mr. Anik + Dilruba Akter';
-        cfg.ctaHref = contactHref;
-        cfg.external = false;
-        cfg.guarantee = 'One Unified System';
-
-        if (growthTier === 'scale') {
-          cfg.tone = 'tone-chrome';
-          cfg.badge = '✦ Flagship Full Partnership';
-          cfg.title = 'Scale + Standard System';
-          cfg.desc = 'Complete channel leadership: 15+ SEO videos, bi-weekly strategy calls & retention editing.';
-          cfg.price = 'Custom';
-          cfg.per = 'full system';
-          cfg.note = 'Built for ' + lv + ' videos + ' + sv + ' Shorts/mo · Both founders dedicated';
-          cfg.ctaLbl = 'Request Custom One-System Quote';
-          cfg.ctaSub = '24h Reply →';
-        } else if (growthTier === 'starter' && editTier === 'basic') {
-          cfg.badge = '✦ Starter + Basic Bundle';
-          cfg.title = 'Starter + Basic System';
-          cfg.desc = 'SEO & channel positioning by Mr. Anik paired with clean weekly editing by Dilruba Akter.';
-          cfg.pre = 'from';
-          cfg.price = '$319';
-          cfg.per = '/month';
-          cfg.note = 'Starter Growth ($120) + Basic Editing (from $199)' + (sv > 0 ? ' + Shorts' : '');
-          cfg.ctaLbl = 'Start Starter + Basic ($319/mo)';
-          cfg.ctaSub = 'Both Founders →';
-        } else if (growthTier === 'starter' && editTier === 'standard') {
-          cfg.badge = '✦ Starter + Standard Bundle';
-          cfg.title = 'Starter + Standard System';
-          cfg.desc = '4–5 SEO-optimised videos with Mr. Anik + high-retention editing & motion graphics with Dilruba.';
-          cfg.pre = 'from';
-          cfg.price = '$515';
-          cfg.per = '/month';
-          cfg.note = 'Starter Growth ($120) + Standard Editing (from $395)' + (sv > 0 ? ' + Shorts' : '');
-          cfg.ctaLbl = 'Start Starter + Standard ($515/mo)';
-          cfg.ctaSub = 'Both Founders →';
-        } else if (growthTier === 'growth' && editTier === 'basic') {
-          cfg.badge = '✦ Growth + Basic Bundle';
-          cfg.title = 'Growth + Basic System';
-          cfg.desc = 'Full 10–12 video SEO & strategy engine with Mr. Anik + clean episode editing with Dilruba.';
-          cfg.pre = 'from';
-          cfg.price = '$498';
-          cfg.per = '/month';
-          cfg.note = 'Growth ($299) + Basic Editing (from $199)' + (sv > 0 ? ' + Shorts' : '');
-          cfg.ctaLbl = 'Start Growth + Basic ($498/mo)';
-          cfg.ctaSub = 'Both Founders →';
-        } else {
-          cfg.badge = '✦ Signature One-System';
-          cfg.title = 'Growth + Standard System';
-          cfg.desc = 'Our complete flagship engine: Mr. Anik runs SEO & packaging while Dilruba edits for retention.';
-          cfg.pre = 'from';
-          cfg.price = '$694';
-          cfg.per = '/month';
-          cfg.note = 'Growth ($299) + Standard Editing (from $395)' + (sv > 0 ? ' + ' + sv + ' Shorts' : '');
-          cfg.ctaLbl = 'Launch Growth + Standard ($694/mo)';
-          cfg.ctaSub = 'Both Founders →';
-        }
-        cfg.items = [
-          ['Mr. Anik leads SEO, titles & channel strategy', 'Growth'],
-          ['Dilruba Akter leads video editing & pacing', 'Editing'],
-          ['Single coordinated upload calendar — zero friction', '1 System'],
-          ['Direct 1-on-1 calls with the founders', 'Founder-Led'],
-          sv > 0 ? [sv + ' vertical Shorts w/ styled captions ($25–35/Short)', '9:16'] : ['Free 48-hour sample edit before committing', '$0 Risk']
-        ];
-      }
-
-      if (sampleCheck && sampleCheck.checked) {
-        cfg.items = [['Free 48h Sample Edit first (1 hook re-cut + 1 Short)', '$0 First']].concat(cfg.items.slice(0, 4));
-      }
-
-      heroPlate.className = 'pm-hero-plate ' + cfg.tone;
-      avatarsEl.innerHTML = cfg.avatars;
-      founderRole.textContent = cfg.founder;
-      matchBadge.textContent = cfg.badge;
-      planTitle.textContent = cfg.title;
-      planDesc.textContent = cfg.desc;
-      if (cfg.pre) {
-        pricePre.hidden = false;
-        pricePre.textContent = cfg.pre;
-      } else {
-        pricePre.hidden = true;
-      }
-      priceNum.textContent = cfg.price;
-      pricePer.textContent = cfg.per;
-      priceNote.textContent = cfg.note;
-
-      var useSample = !!(sampleCheck && sampleCheck.checked);
-      ctaLabel.textContent = useSample ? ('Claim Free 48h Sample · ' + cfg.title) : cfg.ctaLbl;
-      ctaSub.textContent = useSample ? '48h Delivery →' : cfg.ctaSub;
-      primaryCta.href = useSample ? contactHref : cfg.ctaHref;
-      if (cfg.external && !useSample) {
-        primaryCta.setAttribute('target', '_blank');
-        primaryCta.setAttribute('rel', 'noopener');
-      } else {
-        primaryCta.removeAttribute('target');
-        primaryCta.removeAttribute('rel');
-      }
-
-      guaranteeTag.textContent = cfg.guarantee;
-      delivList.innerHTML = cfg.items.map(function (it) {
-        return '<li><span class="pm-deliv-dot">✓</span><span>' + it[0] + '</span><span class="pm-deliv-tag">' + it[1] + '</span></li>';
-      }).join('');
-    }
-
-    // 6 Crystal-Clear 1-Click Presets (Every Single Plan Accessible Instantly!)
-    var PRESETS = {
-      starter:  { track: 'auto',    lv: 4,  sv: 0,  focus: { seo: true },              tags: {} },
-      basic:    { track: 'auto',    lv: 4,  sv: 0,  focus: { basic_edit: true },       tags: {} },
-      growth:   { track: 'auto',    lv: 10, sv: 0,  focus: { seo: true },              tags: { competitor: true, thumb_dir: true, report: true } },
-      standard: { track: 'auto',    lv: 4,  sv: 4,  focus: { pro_edit: true },         tags: { hooks: true, motion: true } },
-      full:     { track: 'both',    lv: 10, sv: 4,  focus: { seo: true, pro_edit: true, shorts: true }, tags: { competitor: true, thumb_dir: true, hooks: true, motion: true } },
-      shorts:   { track: 'editing', lv: 0,  sv: 8,  focus: { shorts: true },           tags: {} }
-    };
-
-    presetBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-pm-preset');
-        var p = PRESETS[key];
-        if (!p) return;
-        presetBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-        forcedTrack = p.track;
-        trackBtns.forEach(function (tb) {
-          tb.classList.toggle('is-on', tb.getAttribute('data-pm-track') === (p.track === 'auto' ? 'auto' : p.track));
-        });
-        longRange.value = String(p.lv);
-        shortsRange.value = String(p.sv);
-        setFocusState(p.focus);
-        setTagState(p.tags);
-        computeMatch();
-      });
-    });
-
-    function clearPresetHighlight() {
-      presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
-    }
-
-    focusBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        clearPresetHighlight();
-        var key = btn.getAttribute('data-pm-focus');
-        var next = !btn.classList.contains('is-on');
-        // Make Basic Editing and Standard Editing mutually exclusive so switching between them is 1-click!
-        if (next && key === 'basic_edit') {
-          var proBtn = root.querySelector('[data-pm-focus="pro_edit"]');
-          if (proBtn) {
-            proBtn.classList.remove('is-on');
-            proBtn.setAttribute('aria-pressed', 'false');
-            proBtn.querySelector('.pm-focus-state').textContent = 'Select';
-          }
-          // Also clear pro-only editing tags when choosing Basic Editing
-          ['hooks', 'motion'].forEach(function (tk) {
-            var tb = root.querySelector('[data-pm-tag="' + tk + '"]');
-            if (tb) { tb.classList.remove('is-on'); tb.setAttribute('aria-pressed', 'false'); }
-          });
-        } else if (next && key === 'pro_edit') {
-          var basBtn = root.querySelector('[data-pm-focus="basic_edit"]');
-          if (basBtn) {
-            basBtn.classList.remove('is-on');
-            basBtn.setAttribute('aria-pressed', 'false');
-            basBtn.querySelector('.pm-focus-state').textContent = 'Select';
-          }
-        }
-        btn.classList.toggle('is-on', next);
-        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-        var st = btn.querySelector('.pm-focus-state');
-        if (st) st.textContent = next ? 'Active' : 'Select';
-
-        // If user clicked Basic or Standard Editing while forcedTrack wasn't locked, let Smart Match adapt cleanly
-        if (forcedTrack !== 'auto') {
-          forcedTrack = 'auto';
-          trackBtns.forEach(function (tb) { tb.classList.toggle('is-on', tb.getAttribute('data-pm-track') === 'auto'); });
-        }
-        computeMatch();
-      });
-    });
-
-    tagBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        clearPresetHighlight();
-        var next = !btn.classList.contains('is-on');
-        btn.classList.toggle('is-on', next);
-        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-        computeMatch();
-      });
-    });
-
-    if (toggleExtrasBtn) {
-      toggleExtrasBtn.addEventListener('click', function () {
-        clearPresetHighlight();
-        var allOn = tagBtns.every(function (b) { return b.classList.contains('is-on'); });
-        tagBtns.forEach(function (b) {
-          b.classList.toggle('is-on', !allOn);
-          b.setAttribute('aria-pressed', !allOn ? 'true' : 'false');
-        });
-        computeMatch();
-      });
-    }
-
-    longSteppers.forEach(function (b) {
-      b.addEventListener('click', function () {
-        clearPresetHighlight();
-        var v = parseInt(b.getAttribute('data-val'), 10);
-        longRange.value = String(v);
-        // If user clicks 4 Videos while Growth-only tags were turned on by a preset, clear Growth-only tags so Starter ($120) matches cleanly!
-        if (v <= 5) {
-          ['competitor', 'thumb_dir', 'report', 'biweekly'].forEach(function (tk) {
-            var tb = root.querySelector('[data-pm-tag="' + tk + '"]');
-            if (tb) { tb.classList.remove('is-on'); tb.setAttribute('aria-pressed', 'false'); }
-          });
-        }
-        computeMatch();
-      });
-    });
-
-    shortsSteppers.forEach(function (b) {
-      b.addEventListener('click', function () {
-        clearPresetHighlight();
-        shortsRange.value = b.getAttribute('data-val');
-        computeMatch();
-      });
-    });
-
-    trackBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        forcedTrack = b.getAttribute('data-pm-track') || 'auto';
-        trackBtns.forEach(function (x) { x.classList.toggle('is-on', x === b); });
-        computeMatch();
-      });
-    });
-
-    longRange.addEventListener('input', function () {
-      clearPresetHighlight();
-      if ((parseInt(longRange.value, 10) || 0) <= 5) {
-        ['competitor', 'thumb_dir', 'report', 'biweekly'].forEach(function (tk) {
-          var tb = root.querySelector('[data-pm-tag="' + tk + '"]');
-          if (tb) { tb.classList.remove('is-on'); tb.setAttribute('aria-pressed', 'false'); }
-        });
-      }
-      computeMatch();
-    });
-    shortsRange.addEventListener('input', function () { clearPresetHighlight(); computeMatch(); });
-    if (sampleCheck) sampleCheck.addEventListener('change', computeMatch);
-
-    // Side-by-Side Breakdown Toggle & Tabs
+  // Side-by-Side Plan Breakdown Tabs & Optional Collapse Toggle (Auto-Synced with Top Pricing Tabs)
+  (function initBreakdownMatrix() {
+    var cmpWrap = document.getElementById('comparePlans');
+    if (!cmpWrap) return;
     var cmpToggle = document.getElementById('pfCompareToggle');
     var cmpToggleTxt = document.getElementById('pfCompareToggleText');
-    var cmpWrap = document.getElementById('comparePlans');
-    if (cmpToggle && cmpWrap) {
+    if (cmpToggle) {
       cmpToggle.addEventListener('click', function () {
         var show = cmpWrap.hidden;
         cmpWrap.hidden = !show;
@@ -1141,18 +659,11 @@
       });
     }
 
-    var cmpTabs = Array.prototype.slice.call(root.querySelectorAll('.hf-cmp-tab'));
-    var cmpGrowth = document.getElementById('cmpTableGrowth');
-    var cmpEditing = document.getElementById('cmpTableEditing');
-    cmpTabs.forEach(function (t) {
+    document.querySelectorAll('.hf-cmp-tab').forEach(function (t) {
       t.addEventListener('click', function () {
         var target = t.getAttribute('data-cmp-tab');
-        cmpTabs.forEach(function (x) { x.classList.toggle('is-on', x === t); });
-        if (cmpGrowth) cmpGrowth.hidden = target !== 'growth';
-        if (cmpEditing) cmpEditing.hidden = target !== 'editing';
+        setBreakdownTrack(target);
       });
     });
-
-    computeMatch();
   })();
 })();
