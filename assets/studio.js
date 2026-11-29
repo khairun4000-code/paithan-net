@@ -104,10 +104,10 @@
     }
   };
 
-  var savedTheme = 'muse-navy';
+  var savedTheme = 'anik-mint';
   try {
     var qt = new URLSearchParams(window.location.search).get('theme');
-    var st = localStorage.getItem('paithan_v11_theme');
+    var st = localStorage.getItem('paithan_final_theme');
     if (qt && THEMES[qt]) savedTheme = qt;
     else if (st && THEMES[st]) savedTheme = st;
   } catch (e) {}
@@ -119,7 +119,7 @@
     savedTheme = name;
     activePalette = THEMES[name];
     document.body.setAttribute('data-theme', name);
-    try { localStorage.setItem('paithan_v11_theme', name); } catch (e) {}
+    try { localStorage.setItem('paithan_final_theme', name); } catch (e) {}
     document.querySelectorAll('.brand-mark').forEach(function (im) {
       im.src = activePalette.logo;
     });
